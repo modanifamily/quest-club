@@ -2054,6 +2054,7 @@ function showQ(){
   $('qExplain').classList.add('hidden');$('qNext').classList.add('hidden');
   $('qOpts').innerHTML='';
   it.opts.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>answerQ(k,b);$('qOpts').appendChild(b)});
+  if(WHO==='aaranya'&&TTS.on){const sb=document.createElement('button');sb.className='btn alt';sb.style.cssText='width:100%;margin-top:6px;grid-column:1/-1';sb.textContent='🔊 Read it to me';sb.onclick=()=>ttsSay(meaningItems(it.text+' The options are: '+it.opts.join('. ')),'q');$('qOpts').appendChild(sb)}
 }
 function answerQ(k,btn){
   if(Q.answered)return;Q.answered=true;const it=Q.qs[Q.i];const ok=k===it.ans;
@@ -2236,7 +2237,7 @@ function renderTestHome(){
   if(done)h+='<p class="tip">✅ Test done this week — well done for finishing it! A new test opens next Saturday.</p><button class="btn" id="wtRev" style="width:100%">🔎 Learn from this week\'s test</button>';
   else if(cur)h+='<p class="tip">You have a test in progress: '+cur.a.filter(x=>x>=0).length+' of '+cur.qs.length+' answered, '+Math.max(0,Math.ceil((S.mins*60-cur.el)/60))+' minutes left.</p><button class="btn" id="wtGo" style="width:100%">▶ Carry on</button>';
   else if(!WT_OPEN())h+='<p class="tip">🗓️ The test opens on <b>Saturday and Sunday</b>. During the week, your daily quizzes get you ready — the test wraps up the week.</p>';
-  else h+='<p>Olympiad-style paper: <b>'+tq+' questions · '+tm+' marks · '+S.mins+' minutes</b>. No hints during the test — you can go back, change answers and 🚩 flag questions to check later. Explanations come at the end.</p><button class="btn" id="wtGo" style="width:100%">▶ Start the test</button>';
+  else h+='<p>Olympiad-style paper: <b>'+tq+' questions · '+tm+' marks · '+S.mins+' minutes</b>. No hints during the test — you can go back, change answers and 🚩 flag questions to check later. Take your time: every correct answer earns XP, and the Submit button opens at half time so you can check your work. Explanations come at the end.</p><button class="btn" id="wtGo" style="width:100%">▶ Start the test</button>';
   h+='<h3>Sections</h3>'+S.secs.map((s,i)=>'<div class="mission"><span class="ic">'+(i+1)+'</span><div class="tx">'+s.n+'<span style="float:right">'+s.q+' Q × '+s.m+' mark'+(s.m>1?'s':'')+'</span></div></div>').join('');
   if(hist.length)h+='<h3>🗓️ Tests I have done</h3>'+hist.map(k=>'<div class="mission"><span class="ic">✅</span><div class="tx">Week of '+shortDay(k)+'<span style="float:right">'+(prog.wt[k].mins||'')+' min</span></div></div>').join('');
   h+='<button class="btn alt" data-back="brain" style="width:100%;margin-top:10px">⬅ Back</button></div>';
@@ -2248,27 +2249,36 @@ function runTest(){
   const S=WT_SPEC(),C=prog.wtCur;show('testView');
   if(WTI)clearInterval(WTI);
   WTI=setInterval(()=>{if($('testView').classList.contains('hidden')||document.visibilityState!=='visible'||!prog.wtCur)return;C.el++;if(C.el%15===0)save();
-    const left=S.mins*60-C.el;const t=$('wtTime');if(t){t.textContent='⏱ '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');t.style.color=left<300?'#d64545':''}
+    wtLockUI();const left=S.mins*60-C.el;const t=$('wtTime');if(t){t.textContent='⏱ '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');t.style.color=left<300?'#d64545':''}
     if(left<=0)submitTest(true)},1000);
   drawTestQ();
 }
+// Submit stays locked until half the time has passed, so there is no prize for rushing.
+const wtLocked=()=>prog.wtCur&&prog.wtCur.el<WT_SPEC().mins*30;
+function wtLockUI(){const b=$('wtSubmit');if(!b||!prog.wtCur)return;const L=wtLocked();b.classList.toggle('alt',L);
+  if(L){const r=WT_SPEC().mins*30-prog.wtCur.el;b.textContent='🔒 Submit opens in '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0')}else b.textContent='✅ Submit test'}
 function drawTestQ(){
-  const C=prog.wtCur,i=C.i,q=C.qs[i],{s,first}=wtSecOf(i),left=WT_SPEC().mins*60-C.el;
+  const C=prog.wtCur,i=C.i,q=C.qs[i],{s,first}=wtSecOf(i),left=WT_SPEC().mins*60-C.el,A=WHO==='aaranya';
+  C.v=C.v||[];const wait=C.a[i]<0&&!C.v[i]?(A?5:4):0; // reading pause before the options unlock (first visit only)
   let h='<div class="card"><div class="qbar"><span>Section '+(WT_SPEC().secs.findIndex(x=>x.k===s.k)+1)+': '+s.n+'</span><span id="wtTime">⏱ '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'</span></div>'+
     '<p style="opacity:.7;margin:4px 0">Question '+(i+1)+' of '+C.qs.length+' · '+s.m+' mark'+(s.m>1?'s':'')+(C.f[i]?' · 🚩 flagged':'')+'</p>'+
-    '<h3 style="white-space:pre-line">'+esc(q.text)+'</h3><div id="wtOpts">'+q.opts.map((o,k)=>'<button class="opt'+(C.a[i]===k?' picked':'')+'" data-k="'+k+'">'+String.fromCharCode(65+k)+'.  '+esc(o)+'</button>').join('')+'</div>'+
+    '<h3 style="white-space:pre-line">'+esc(q.text)+'</h3>'+(A&&TTS.on?'<button class="btn alt" id="wtSay" style="margin:0 0 6px">🔊 Read it to me</button>':'')+
+    (wait?'<div id="wtRead" style="font-size:.8rem;opacity:.75;margin:2px 0 4px">📖 Read carefully… <span class="mb" style="display:inline-block;width:120px;vertical-align:middle"><i id="wtReadBar" style="width:0%;transition:width '+wait+'s linear"></i></span></div>':'')+
+    '<div id="wtOpts">'+q.opts.map((o,k)=>'<button class="opt'+(C.a[i]===k?' picked':'')+'" data-k="'+k+'"'+(wait?' disabled style="opacity:.45"':'')+'>'+String.fromCharCode(65+k)+'.  '+esc(o)+'</button>').join('')+'</div>'+
     '<div class="row" style="margin-top:8px"><button class="btn alt" id="wtPrev"'+(i?'':' disabled')+'>⬅</button><button class="btn alt" id="wtFlag">'+(C.f[i]?'Unflag':'🚩 Flag')+'</button><button class="btn" id="wtNext">'+(i<C.qs.length-1?'Next ➡':'Review')+'</button></div>'+
     '<div class="wtpal">'+C.qs.map((_,j)=>'<button data-j="'+j+'" class="'+(C.a[j]>=0?'ans ':'')+(C.f[j]?'flg ':'')+(j===i?'cur':'')+'">'+(j+1)+'</button>').join('')+'</div>'+
     '<p style="font-size:.8rem;opacity:.7;margin:6px 0">Answered '+C.a.filter(x=>x>=0).length+' / '+C.qs.length+'. No negative marking — answer every question!</p>'+
     '<div class="row"><button class="btn alt" id="wtPause">⏸ Save & leave</button><button class="btn" id="wtSubmit">✅ Submit test</button></div></div>';
-  $('testBody').innerHTML=h;
+  $('testBody').innerHTML=h;wtLockUI();
+  if(wait){requestAnimationFrame(()=>{const b=$('wtReadBar');if(b)b.style.width='100%'});clearTimeout(C._rt);C._rt=setTimeout(()=>{C.v[i]=1;if(prog.wtCur===C&&C.i===i){document.querySelectorAll('#wtOpts .opt').forEach(b=>{b.disabled=false;b.style.opacity=''});const r=$('wtRead');if(r)r.remove()}},wait*1000)}
+  if($('wtSay'))$('wtSay').onclick=()=>ttsSay(meaningItems(q.text.replace(/\?\s*$/,'?')+' The options are: '+q.opts.map((o,k)=>String.fromCharCode(65+k)+', '+o).join('. ')),'wt');
   document.querySelectorAll('#wtOpts .opt').forEach(b=>b.onclick=()=>{C.a[i]=+b.dataset.k;SND.tick();save();if(i<C.qs.length-1){C.i++;setTimeout(drawTestQ,150)}else drawTestQ()});
   $('wtPrev').onclick=()=>{if(C.i){C.i--;drawTestQ()}};
-  $('wtNext').onclick=()=>{if(C.i<C.qs.length-1){C.i++;drawTestQ()}else{const un=C.a.filter(x=>x<0).length,fl=C.f.filter(Boolean).length;toast(un?un+' unanswered — tap the white numbers':fl?fl+' flagged — tap the orange numbers to check':'All answered! Submit when ready')}};
+  $('wtNext').onclick=()=>{if(C.i<C.qs.length-1){C.i++;drawTestQ()}else{const un=C.a.filter(x=>x<0).length,fl=C.f.filter(Boolean).length;toast(un?un+' unanswered — tap the white numbers':fl?fl+' flagged — tap the orange numbers to check':wtLocked()?'All answered! Now go back and check each one carefully 🔎':'All answered! Submit when ready')}};
   $('wtFlag').onclick=()=>{C.f[i]=C.f[i]?0:1;save();drawTestQ()};
   document.querySelectorAll('.wtpal button').forEach(b=>b.onclick=()=>{C.i=+b.dataset.j;drawTestQ()});
   $('wtPause').onclick=()=>{save();toast('Saved — the clock stops until you come back');tab('home')};
-  $('wtSubmit').onclick=()=>{const un=C.a.filter(x=>x<0).length;if(un&&!confirm(un+' question'+(un>1?'s are':' is')+' not answered yet. Submit anyway?'))return;submitTest(false)};
+  $('wtSubmit').onclick=()=>{if(wtLocked()){toast('Use the extra time to check your answers 🔎 — tap the 🚩 orange and white numbers');return}const un=C.a.filter(x=>x<0).length;if(un&&!confirm(un+' question'+(un>1?'s are':' is')+' not answered yet. Submit anyway?'))return;submitTest(false)};
 }
 function submitTest(auto){
   if(WTI){clearInterval(WTI);WTI=null}const C=prog.wtCur;if(!C)return;const S=WT_SPEC();
@@ -2283,8 +2293,8 @@ function submitTest(auto){
     wq:rev.filter(r=>r.why).slice(0,8).map(r=>({q:r.q,a:r.right}))};
   prog.wtRev={wk:C.wk,score,max,pct,mins,sec,rev};prog.wtCur=null;
   bump('wtest');roundDone('wtest');save();
-  addXP(50,'Weekly test');SND.win();confetti();
-  modal('🎉','Test complete!',(auto?'Time is up — and you kept going till the end! ':'You finished the whole test! ')+'Every week you practise, your brain gets stronger. Now let\'s learn from a few questions.');
+  const right=sec.reduce((a,x)=>a+x.r,0),xpw=right*3+10;addXP(xpw,'Weekly test');SND.win();confetti();
+  modal('🎉','Test complete!',(auto?'Time is up — and you kept going till the end! ':'You finished the whole test! ')+'You earned '+xpw+' XP — careful answers earn the most. Now let\'s learn from a few questions.');
   renderTestResult(prog.wtRev);
 }
 function renderTestResult(R){
