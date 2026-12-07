@@ -8,9 +8,9 @@ function WT_MINS(){const w=Math.floor((new Date(weekKey()+'T00:00:00')-new Date(
 const WT_OPEN=()=>[0,6].includes(new Date().getDay()); // Saturday & Sunday
 const wtDone=()=>(prog.wt||{})[weekKey()];
 // Questions per section scale with the test length (60 min = the full Olympiad paper).
-const WT_Q={aaranya:{30:[5,5,5,3],45:[7,8,7,4],60:[10,10,10,5]},avanya:{30:[7,10,5,3],45:[11,15,8,4],60:[15,20,10,5]}};
+const WT_Q={aaranya:{30:[5,5,5,3,2],45:[7,8,7,4,3],60:[10,10,10,5,3]},avanya:{30:[7,10,5,3,4],45:[11,15,8,4,5],60:[15,20,10,5,5]}}; // [reasoning, maths, week's topics, achievers, civil services]
 function WT_SPEC(){const A=WHO==='aaranya',mins=WT_MINS(),n=WT_Q[A?'aaranya':'avanya'][mins];
-  return{mins,secs:[{k:'lr',n:'Logical Reasoning',q:n[0],m:1},{k:'mr',n:'Mathematical Reasoning',q:n[1],m:1},{k:'wk',n:'This week\'s topics',q:n[2],m:1},{k:'ach',n:A?'Achievers — think harder!':'Achievers',q:n[3],m:A?2:3}]}}
+  return{mins,secs:[{k:'lr',n:'Logical Reasoning',q:n[0],m:1},{k:'mr',n:'Mathematical Reasoning',q:n[1],m:1},{k:'wk',n:'This week\'s topics',q:n[2],m:1},{k:'ach',n:A?'Achievers — think harder!':'Achievers',q:n[3],m:A?2:3},{k:'cs',n:'Civil Services Foundation',q:n[4],m:1}].concat(A?[]:[{k:'rc',n:'Reading comprehension',q:3,m:1}])}}
 
 // --- question builders ---
 function mcqNum(text,ans,steps,explain){ans=Number(ans);const ds=shuffle([1,-1,2,-2,10,-10,5,-5,3,-3,ans>=20?Math.round(ans/10):4,ans>=300?100:6,ans>=300?-100:-6]);const o=[ans];
@@ -91,7 +91,10 @@ function buildWeeklyTest(){
   S.secs.forEach(sec=>{let qs=[];
     if(sec.k==='lr'){qs=take(pool.filter(i=>OLY[i].c==='Reasoning'&&!OLY[i].d),Math.round(sec.q/3));fill(qs,sec.q,()=>genLR(!A))}
     if(sec.k==='mr'){qs=take(pool.filter(i=>OLY[i].c==='Maths'&&!OLY[i].d),Math.round(sec.q*0.4));fill(qs,qs.length+Math.ceil((sec.q-qs.length)/2),()=>genWord(!A));fill(qs,sec.q,()=>genMR(!A))}
-    if(sec.k==='wk'){const gk=pool.filter(i=>!['Maths','Reasoning'].includes(OLY[i].c)&&(A||true));
+    if(sec.k==='cs'){qs=take(pool.filter(i=>CS_CATS.includes(OLY[i].c)&&(!OLY[i].w||OLY[i].w>=lastDays(35)[0])),sec.q)}
+    if(sec.k==='rc'){const used=prog.pasUsed||{};let pi=PASSAGES.findIndex((_,j)=>!used[j]);if(pi<0)pi=Math.floor(Math.random()*PASSAGES.length);
+      if(PASSAGES.length){const P=PASSAGES[pi];qs=P.qs.map(x=>{const o=shuffle([0,1,2,3]);return{pas:P.p,pt:P.t,pi,text:x.q,opts:o.map(k=>x.o[k]),ans:o.indexOf(x.a),explain:x.e}})}}
+    if(sec.k==='wk'){const gk=pool.filter(i=>!['Maths','Reasoning'].concat(CS_CATS).includes(OLY[i].c));
       const inWeek=gk.filter(i=>weekIds.has(i)||wrongSet.has(i));qs=take(inWeek.length>=sec.q?inWeek:gk,sec.q);if(qs.length<sec.q)qs=qs.concat(take(gk,sec.q-qs.length))}
     if(sec.k==='ach'){if(A){qs=take(pool.filter(i=>OLY[i].c==='Maths'&&OLY[i].y),2);fill(qs,Math.min(sec.q-1,4),()=>genWord(false));fill(qs,sec.q,()=>{const g=genLR(true);return g})}
       else{qs=take(OLY.map((q,i)=>i).filter(i=>OLY[i].d===2&&['Maths','Reasoning'].includes(OLY[i].c)),3);fill(qs,sec.q,()=>{if(Math.random()<.5)return genWord(true);const q=sprintQ(4);return mcqNum(q.text.replace('→  x','→ x = ?')+(/[=→]/.test(q.text)?'':' = ?'),q.ans,q.steps)})}}
@@ -100,7 +103,7 @@ function buildWeeklyTest(){
 }
 
 let WTI=null;
-function wtSecOf(i){const S=WT_SPEC();let c=0;for(const s of S.secs){if(i<c+s.q)return{s,first:c};c+=s.q}return{s:S.secs[S.secs.length-1],first:0}}
+function wtSecOf(i){const S=WT_SPEC(),C=prog.wtCur,k=C&&C.qs[i]&&C.qs[i].sec;const s=S.secs.find(x=>x.k===k)||S.secs[0];return{s,first:C?C.qs.findIndex(q=>q.sec===s.k):0}}
 function openWeeklyTest(){stopAll();show('testView');renderTestHome()}
 function renderTestHome(){
   const S=WT_SPEC(),tq=S.secs.reduce((a,s)=>a+s.q,0),tm=S.secs.reduce((a,s)=>a+s.q*s.m,0),done=wtDone(),cur=prog.wtCur&&prog.wtCur.wk===weekKey()?prog.wtCur:null;
@@ -134,6 +137,7 @@ function drawTestQ(){
   C.v=C.v||[];const wait=C.a[i]<0&&!C.v[i]?(A?5:4):0; // reading pause before the options unlock (first visit only)
   let h='<div class="card"><div class="qbar"><span>Section '+(WT_SPEC().secs.findIndex(x=>x.k===s.k)+1)+': '+s.n+'</span><span id="wtTime">⏱ '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'</span></div>'+
     '<p style="opacity:.7;margin:4px 0">Question '+(i+1)+' of '+C.qs.length+' · '+s.m+' mark'+(s.m>1?'s':'')+(C.f[i]?' · 🚩 flagged':'')+'</p>'+
+    (q.pas?'<div style="background:#f6f3ff;border-radius:12px;padding:10px;margin:6px 0;line-height:1.5;font-size:.92rem;max-height:40vh;overflow:auto"><b>📖 '+esc(q.pt)+'</b><br>'+esc(q.pas)+'</div>':'')+
     '<h3 style="white-space:pre-line">'+esc(q.text)+'</h3>'+(A&&TTS.on?'<button class="btn alt" id="wtSay" style="margin:0 0 6px">🔊 Read it to me</button>':'')+
     (wait?'<div id="wtRead" style="font-size:.8rem;opacity:.75;margin:2px 0 4px">📖 Read carefully… <span class="mb" style="display:inline-block;width:120px;vertical-align:middle"><i id="wtReadBar" style="width:0%;transition:width '+wait+'s linear"></i></span></div>':'')+
     '<div id="wtOpts">'+q.opts.map((o,k)=>'<button class="opt'+(C.a[i]===k?' picked':'')+'" data-k="'+k+'"'+(wait?' disabled style="opacity:.45"':'')+'>'+String.fromCharCode(65+k)+'.  '+esc(o)+'</button>').join('')+'</div>'+
@@ -154,13 +158,13 @@ function drawTestQ(){
 }
 function submitTest(auto){
   if(WTI){clearInterval(WTI);WTI=null}const C=prog.wtCur;if(!C)return;const S=WT_SPEC();
-  const sec=S.secs.map(s=>({k:s.k,n:s.n,r:0,t:s.q,s:0,m:s.q*s.m}));let score=0;const rev=[];
-  C.qs.forEach((q,j)=>{const si=S.secs.findIndex(s=>s.k===q.sec),sm=S.secs[si].m,ok=C.a[j]===q.ans;if(ok){sec[si].r++;sec[si].s+=sm;score+=sm}
+  const sec=S.secs.map(s=>{const t=C.qs.filter(q=>q.sec===s.k).length;return{k:s.k,n:s.n,r:0,t,s:0,m:t*s.m}}).filter(x=>x.t);let score=0;const rev=[];
+  C.qs.forEach((q,j)=>{const si=sec.findIndex(s=>s.k===q.sec),sm=S.secs.find(s=>s.k===q.sec).m,ok=C.a[j]===q.ans;if(ok){sec[si].r++;sec[si].s+=sm;score+=sm}if(q.pas)(prog.pasUsed=prog.pasUsed||{})[q.pi]=1;
     if(q.id!==undefined){prog.seen[q.id]=1;if(q.cat){const st=prog.qstats[q.cat]||(prog.qstats[q.cat]={r:0,t:0});st.t++;if(ok)st.r++}
       prog.wrong=(prog.wrong||[]).filter(x=>x!==q.id);if(!ok){prog.wrong.push(q.id);if(prog.wrong.length>20)prog.wrong.shift()}else prog.qok[q.id]=1}
     addScore(q.cat?(TOPIC2S[q.cat]||'General Knowledge'):'Maths & Logic',ok?1:0,1);
-    if(!ok)rev.push({n:j+1,sec:S.secs[si].n,q:q.text,mine:C.a[j]>=0?q.opts[C.a[j]]:'(not answered)',right:q.opts[q.ans],why:q.explain||'',steps:q.steps||null})});
-  const max=S.secs.reduce((a,s)=>a+s.q*s.m,0),pct=Math.round(score/max*100),mins=Math.max(1,Math.round(C.el/60));
+    if(!ok)rev.push({n:j+1,sec:sec[si].n,q:(q.pas?'('+q.pt+') ':'')+q.text,mine:C.a[j]>=0?q.opts[C.a[j]]:'(not answered)',right:q.opts[q.ans],why:q.explain||'',steps:q.steps||null})});
+  const max=sec.reduce((a,s)=>a+s.m,0),pct=Math.round(score/max*100),mins=Math.max(1,Math.round(C.el/60));
   prog.wt=prog.wt||{};prog.wt[C.wk]={d:today(),s:score,m:max,p:pct,mins,sec:sec.map(x=>({k:x.k,n:x.n,r:x.r,t:x.t,s:x.s,m:x.m})),
     wq:rev.filter(r=>r.why).slice(0,8).map(r=>({q:r.q,a:r.right}))};
   prog.wtRev={wk:C.wk,score,max,pct,mins,sec,rev};prog.wtCur=null;

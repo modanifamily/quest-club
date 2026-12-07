@@ -222,6 +222,7 @@
       <button class="big g2" data-g="dquiz">📝 Today's Quiz<small>Your daily set — new questions every day</small></button>
       <button class="big g1" data-g="sprint">⚡ Math Sprint<small>How many sums can you solve in 60 seconds?</small></button>
       <button class="big g2" data-g="world">🌍 World Explorer<small>Flags, capitals and continents</small></button>
+      <button class="big g4" data-g="cs">🏛️ Civil Services Foundation<small>News of the week · Constitution · Economy · Environment · Culture</small></button>
       <button class="big g5" data-g="wtest">📋 Weekly Olympiad Test<small>Saturday &amp; Sunday · Olympiad-style paper with a timer</small></button>
       <button class="big g3" data-g="oly">🏅 Quiz Master — free practice<small>Pick any topic: India, History, Space, Physics, Spirituality and more</small></button>
       <button class="big g4" data-g="mem">🧩 Memory Grid<small>Remember the glowing squares</small></button>
@@ -321,6 +322,7 @@
   <!-- ROBO FACT -->
   <section id="factView" class="hidden"><div id="factBody"></div></section>
   <section id="testView" class="hidden"><div id="testBody"></div></section>
+  <section id="csView" class="hidden"><div id="csBody"></div></section>
 
   <!-- WISDOM CORNER -->
   <section id="wisdomView" class="hidden"><div id="wisBody"></div></section>
@@ -1457,7 +1459,81 @@ OLY.push(
 {y:1,c:'Maths',q:'Which of these is an odd number?',o:['24','36','80','57'],a:3,e:'An odd number ends in 1, 3, 5, 7 or 9. 57 ends in 7, so it is odd.'},
 {y:1,c:'Maths',q:'A school\'s Class 3 has 125 boys and 118 girls. How many children are there in all?',o:['233','343','243','253'],a:2,e:'Ones: 5 + 8 = 13, write 3 carry 1. Tens: 2 + 1 + 1 = 4. Hundreds: 1 + 1 = 2. Total 243.'}
 );
+// ---------- Civil Services Foundation seed 2026-12-07 (Polity, Economy, Environment, Culture, Current Affairs) ----------
+OLY.push(
+{c:"Polity",q:"The short introduction at the start of the Indian Constitution, which begins \"We, the people of India\", is called the…",o:["Preface", "Preamble", "Schedule", "Appendix"],a:1,e:"The Preamble states the aims of the Constitution: justice, liberty, equality and fraternity for all citizens."},
+{c:"Polity",q:"What do we call a person elected to the Lok Sabha?",o:["MLA", "MP (Member of Parliament)", "Mayor", "Sarpanch"],a:1,e:"Lok Sabha members are Members of Parliament (MPs). Members of a state assembly are called MLAs."},
+{c:"Polity",q:"Who is the constitutional head of India?",o:["The Prime Minister", "The Chief Justice", "The President", "The Speaker"],a:2,e:"The President is the head of the state. The Prime Minister leads the government that runs the country day to day."},
+{c:"Polity",q:"Who leads the Union (central) government of India?",o:["The Chief Minister", "The Prime Minister", "The Governor", "The Mayor"],a:1,e:"The Prime Minister heads the Union Council of Ministers. A Chief Minister leads a state government."},
+{c:"Polity",q:"India's national emblem is adapted from the Lion Capital of Ashoka found at…",o:["Sanchi", "Sarnath", "Bodh Gaya", "Pataliputra"],a:1,e:"The emblem, with its four lions, is adapted from the Lion Capital of Ashoka at Sarnath, near Varanasi."},
+{c:"Polity",q:"From what age can an Indian citizen vote in elections?",o:["16 years", "18 years", "21 years", "25 years"],a:1,e:"Every Indian citizen aged 18 or above can vote. The age was lowered from 21 to 18 in 1989."},
+{c:"Polity",q:"India's Parliament is made up of the President, the Lok Sabha and the…",o:["Vidhan Sabha", "Rajya Sabha", "Supreme Court", "Gram Sabha"],a:1,e:"Parliament = President + Lok Sabha (House of the People) + Rajya Sabha (Council of States)."},
+{c:"Polity",q:"What is the local government of a village in India called?",o:["Municipality", "Gram Panchayat", "Lok Sabha", "Collectorate"],a:1,e:"A Gram Panchayat, led by a Sarpanch, looks after the village: roads, water, cleanliness and more."},
+{c:"Polity",q:"Which body conducts elections to the Lok Sabha in India?",o:["The Supreme Court", "The Election Commission of India", "The Reserve Bank of India", "The Rajya Sabha"],a:1,e:"The Election Commission of India is an independent body that conducts elections to Parliament and to the state assemblies."},
+{d:2,c:"Polity",q:"The Constitution of India was adopted on 26 November 1949. What is this day now celebrated as?",o:["Republic Day", "Constitution Day (Samvidhan Divas)", "National Unity Day", "Law and Order Day"],a:1,e:"The Constituent Assembly adopted the Constitution on 26 November 1949; it came into force two months later on 26 January 1950."},
+{d:2,c:"Polity",q:"Fundamental Rights are listed in which Part of the Indian Constitution?",o:["Part I", "Part III", "Part IV", "Part IX"],a:1,e:"Part III (Articles 12–35) contains the Fundamental Rights, such as equality and freedom of speech."},
+{d:2,c:"Polity",q:"Directive Principles of State Policy — guidelines for the government — are in which Part of the Constitution?",o:["Part II", "Part III", "Part IV", "Part V"],a:2,e:"Part IV contains the Directive Principles. Unlike Fundamental Rights, courts cannot directly enforce them."},
+{d:2,c:"Polity",q:"Who is the ex-officio Chairman of the Rajya Sabha?",o:["The President", "The Vice-President", "The Prime Minister", "The Speaker"],a:1,e:"The Vice-President of India presides over the Rajya Sabha. The Lok Sabha is presided over by the Speaker."},
+{d:2,c:"Polity",q:"The writ of \"habeas corpus\" literally means…",o:["we command", "you may have the body", "by what authority", "to be certified"],a:1,e:"Habeas corpus means \"you may have the body\". A court can order that a detained person be brought before it, to protect against unlawful detention."},
+{d:2,c:"Polity",q:"Fundamental Duties were added to the Constitution by which amendment?",o:["1st Amendment", "42nd Amendment", "73rd Amendment", "86th Amendment"],a:1,e:"The 42nd Amendment (1976) added Part IV-A with the Fundamental Duties of citizens."},
+{d:2,c:"Polity",q:"Article 21 of the Constitution protects the right to…",o:["vote", "life and personal liberty", "property", "form unions"],a:1,e:"Article 21 says no person shall be deprived of life or personal liberty except according to procedure established by law."},
+{d:2,c:"Polity",q:"The Preamble describes India as a \"Sovereign, Socialist, Secular, Democratic…\"",o:["Federation", "Republic", "Union of Kingdoms", "Commonwealth"],a:1,e:"India is a Republic because its head of state, the President, is elected and not a hereditary monarch."},
+{d:2,c:"Polity",q:"Members of the Rajya Sabha from the states are elected by…",o:["the people directly", "the elected members of the state legislative assemblies", "the Lok Sabha", "the Governors"],a:1,e:"Lok Sabha members are elected directly by the people; Rajya Sabha members from states are elected by the elected MLAs of each state assembly."},
+{d:2,c:"Polity",q:"The Right to Education makes free and compulsory education a right for children of which age group?",o:["3 to 10 years", "6 to 14 years", "5 to 16 years", "10 to 18 years"],a:1,e:"Article 21A, added by the 86th Amendment (2002), gives children aged 6 to 14 the right to free and compulsory education."},
+{c:"Economy",q:"What is the name of India's central bank?",o:["State Bank of India", "Reserve Bank of India", "Bank of India", "Punjab National Bank"],a:1,e:"The Reserve Bank of India (RBI) is the central bank. It manages the country's money and is called the \"banker's bank\"."},
+{c:"Economy",q:"When you keep money in a savings account, the extra money the bank pays you is called…",o:["tax", "interest", "rent", "a fine"],a:1,e:"Banks pay interest on savings because they use deposits to give loans to others."},
+{c:"Economy",q:"What does GST stand for?",o:["Goods and Services Tax", "Government Sales Tax", "General State Tax", "Gross Sales Total"],a:0,e:"GST — Goods and Services Tax — is a tax on most things we buy, introduced in India in 2017."},
+{d:2,c:"Economy",q:"Farming, fishing and mining belong to which sector of the economy?",o:["Primary sector", "Secondary sector", "Tertiary sector", "Digital sector"],a:0,e:"The primary sector takes things directly from nature. Factories are secondary; services like banking and teaching are tertiary."},
+{d:2,c:"Economy",q:"What does GDP stand for?",o:["Gross Domestic Product", "General Development Plan", "Government Debt Payment", "Gross Daily Price"],a:0,e:"GDP is the total value of all goods and services produced in a country in a year — a key measure of the size of an economy."},
+{d:2,c:"Economy",q:"A steady rise in the general level of prices over time is called…",o:["deflation", "inflation", "taxation", "recession"],a:1,e:"With inflation, the same ₹100 buys less than before. The RBI tries to keep inflation under control."},
+{d:2,c:"Economy",q:"The Constitution calls the Union Budget the…",o:["Annual Financial Statement", "National Money Plan", "Five-Year Plan", "Government Account Book"],a:0,e:"Article 112 calls it the Annual Financial Statement: the government's estimated income and spending for the year."},
+{d:2,c:"Economy",q:"In which year was the Reserve Bank of India established?",o:["1919", "1935", "1947", "1950"],a:1,e:"The RBI was set up on 1 April 1935 and was nationalised in 1949."},
+{d:2,c:"Economy",q:"A factory that turns cotton into cloth is part of which sector?",o:["Primary", "Secondary", "Tertiary", "Quaternary"],a:1,e:"Turning raw materials into goods is manufacturing, the secondary sector."},
+{c:"Environment",q:"Planting trees to create a forest on land that had none is called…",o:["Deforestation", "Afforestation", "Irrigation", "Erosion"],a:1,e:"Afforestation means creating new forests; deforestation means cutting forests down."},
+{c:"Polity",q:"What is the elected head of a Gram Panchayat called?",o:["Collector", "Sarpanch", "Mayor", "Speaker"],a:1,e:"The Sarpanch (also called Pradhan in some states) leads the Gram Panchayat, the village council."},
+{c:"Environment",q:"Which of these is biodegradable — it can be broken down naturally by bacteria and fungi?",o:["Plastic bottle", "Banana peel", "Glass jar", "Aluminium can"],a:1,e:"Food and plant waste like a banana peel rots naturally and can even become compost. Plastic, glass and metal do not rot like this."},
+{c:"Environment",q:"What are the \"three Rs\" that help reduce waste?",o:["Read, Write, Recite", "Reduce, Reuse, Recycle", "Run, Rest, Repeat", "Rain, River, Reservoir"],a:1,e:"Reduce what you use, reuse things again, and recycle materials so less waste goes to landfills."},
+{c:"Environment",q:"In which national park in Gujarat do Asiatic lions live in the wild?",o:["Kaziranga", "Gir", "Jim Corbett", "Sundarbans"],a:1,e:"Gir National Park and the area around it in Gujarat is the only wild home of the Asiatic lion."},
+{c:"Environment",q:"Jim Corbett National Park, India's first national park (set up in 1936), is in which state?",o:["Uttarakhand", "Assam", "Gujarat", "Kerala"],a:0,e:"It was set up in 1936 as Hailey National Park and later renamed after Jim Corbett, a hunter who became a conservationist."},
+{c:"Environment",q:"In a food chain, who are the producers?",o:["Lions", "Green plants", "Mushrooms", "Eagles"],a:1,e:"Green plants make their own food from sunlight, so every food chain starts with them."},
+{d:2,c:"Environment",q:"Project Tiger, India's programme to save tigers, was launched in which year?",o:["1947", "1973", "1990", "2005"],a:1,e:"Project Tiger began in 1973 to protect tigers and their forests through tiger reserves."},
+{d:2,c:"Environment",q:"The Ramsar Convention is an international agreement to protect…",o:["deserts", "wetlands", "mountains", "oceans"],a:1,e:"The Ramsar Convention (1971, signed in Ramsar, Iran) protects wetlands such as lakes, marshes and mangroves."},
+{d:2,c:"Environment",q:"Which of these regions in India is a global biodiversity hotspot?",o:["Thar Desert", "Western Ghats", "Deccan Plateau", "Indo-Gangetic Plain"],a:1,e:"The Western Ghats have a huge number of plants and animals found nowhere else, and they are under threat — the definition of a hotspot."},
+{d:2,c:"Environment",q:"The Chipko movement of the 1970s was about…",o:["saving rivers", "protecting trees by hugging them", "cleaning beaches", "saving tigers"],a:1,e:"\"Chipko\" means \"to hug\". Villagers in the Himalayan region hugged trees to stop them from being cut down."},
+{d:2,c:"Environment",q:"Which of these gases is NOT a greenhouse gas?",o:["Carbon dioxide", "Methane", "Water vapour", "Nitrogen"],a:3,e:"Nitrogen makes up most of the air but does not trap heat. Carbon dioxide, methane and water vapour do."},
+{d:2,c:"Environment",q:"Silent Valley National Park, saved from a planned dam by a people's movement in the 1970s–80s, is in which state?",o:["Kerala", "Karnataka", "Himachal Pradesh", "Sikkim"],a:0,e:"The Save Silent Valley movement protected this rainforest in Kerala; it became a national park in 1984."},
+{c:"Culture",q:"Manipuri, a gentle and graceful classical dance, comes from which state?",o:["Manipur", "Gujarat", "Bihar", "Goa"],a:0,e:"Manipuri dance comes from Manipur in north-east India and often tells stories of Radha and Krishna."},
+{c:"Culture",q:"The Qutub Minar, a tall tower of red sandstone and a UNESCO World Heritage Site, is in which city?",o:["Agra", "Delhi", "Jaipur", "Hyderabad"],a:1,e:"The Qutub Minar is in Delhi. Its construction was started by Qutb-ud-din Aibak around 1199."},
+{c:"Culture",q:"Kathak, a classical dance known for fast spins and rhythmic footwork with ankle bells, developed mainly in which part of India?",o:["North India", "Kerala", "Assam", "Odisha"],a:0,e:"Kathak grew in North India, especially Uttar Pradesh. Its name comes from \"katha\" (story), as storytellers used dance to tell tales."},
+{c:"Culture",q:"Madhubani painting is a famous folk art of which state?",o:["Bihar", "Rajasthan", "Gujarat", "Assam"],a:0,e:"Madhubani (Mithila) painting comes from the Mithila region of Bihar and is known for bright colours and patterns."},
+{c:"Culture",q:"Odissi is a classical dance from which state?",o:["Odisha", "Goa", "Manipur", "Karnataka"],a:0,e:"As its name suggests, Odissi comes from Odisha."},
+{d:2,c:"Culture",q:"The Ajanta caves, famous for ancient Buddhist paintings, are in which state?",o:["Madhya Pradesh", "Maharashtra", "Karnataka", "Bihar"],a:1,e:"The Ajanta caves are near Aurangabad (Chhatrapati Sambhajinagar) in Maharashtra and are a UNESCO World Heritage Site."},
+{d:2,c:"Culture",q:"The Konark Sun Temple, built like a giant chariot with stone wheels, is in which state?",o:["Odisha", "Tamil Nadu", "Gujarat", "West Bengal"],a:0,e:"The Konark Sun Temple in Odisha was built in the 13th century and is a UNESCO World Heritage Site."},
+{d:2,c:"Culture",q:"Hampi, in Karnataka, was the capital of which empire?",o:["Maurya", "Vijayanagara", "Gupta", "Maratha"],a:1,e:"Hampi was the capital of the Vijayanagara Empire, which was at its height in the 15th–16th centuries."},
+{d:2,c:"Culture",q:"Warli painting, using simple white figures of circles and triangles, comes from which state?",o:["Maharashtra", "Kerala", "Punjab", "Assam"],a:0,e:"Warli art is made by the Warli tribe of Maharashtra, traditionally on mud walls."},
+{d:2,c:"Culture",q:"The Great Stupa at Sanchi was first built by which emperor?",o:["Chandragupta Maurya", "Ashoka", "Harsha", "Akbar"],a:1,e:"Emperor Ashoka commissioned the original stupa at Sanchi (Madhya Pradesh) in the 3rd century BCE."},
+{d:2,c:"Culture",q:"Kuchipudi classical dance is named after a village in which state?",o:["Andhra Pradesh", "Kerala", "Uttar Pradesh", "Odisha"],a:0,e:"Kuchipudi is named after the village of Kuchipudi in Andhra Pradesh."},
+{c:"Current Affairs",w:"2026-12-07",q:"NavIC, which got a new satellite NVS-03, is India's own system for…",o:["weather forecasting", "satellite navigation (finding your location)", "television broadcasting", "mobile phone calls"],a:1,e:"NavIC (Navigation with Indian Constellation) works like GPS: satellites send signals that help phones, ships and planes work out where they are."},
+{c:"Current Affairs",w:"2026-12-07",q:"From which launch centre did ISRO launch the NVS-03 satellite on 30 October 2026?",o:["Thumba, Kerala", "Sriharikota, Andhra Pradesh", "Chandipur, Odisha", "Kulasekarapattinam, Tamil Nadu"],a:1,e:"It lifted off from the Satish Dhawan Space Centre at Sriharikota in Andhra Pradesh, India's main spaceport."},
+{c:"Current Affairs",w:"2026-12-07",q:"Which ISRO rocket carried NVS-03 into space?",o:["PSLV", "GSLV", "SSLV", "Agnikul"],a:1,e:"The GSLV (Geosynchronous Satellite Launch Vehicle) carried NVS-03 on its 20th flight."}
+);
 // @@NEW-QUESTIONS-ABOVE@@ (weekly additions are appended just above this line; never edit or reorder existing questions)
+// ---------- Civil Services Foundation: news of the week, reading passages (CSAT-style), ethics cards ----------
+// Weekly additions: NEWS.push / PASSAGES.push above their marker lines. Never edit or reorder existing entries.
+const NEWS=[];
+NEWS.push(
+{"d": "2026-12-07", "e": "🛰️", "t": "India's own \"GPS\" gets a new satellite", "b": "How does a phone map know where you are? Satellites high above Earth send out signals with the exact time, and your phone works out its position from them. The USA's system is called GPS. India has its own system, called NavIC (Navigation with Indian Constellation), built by ISRO.\n\nNavIC had been working with fewer satellites than it needs, because some older satellites stopped working. On 30 October 2026, ISRO launched a new navigation satellite, NVS-03, on its GSLV rocket from Sriharikota in Andhra Pradesh. It was the GSLV's 20th flight. Once it settles into its orbit and is tested, NVS-03 will help NavIC work properly again.\n\nWhy it matters: having its own navigation system means India does not have to depend only on another country's satellites — useful for farmers, fishermen, ships, aeroplanes and the armed forces.", "think": "Can you think of three things in your home or city that use location from satellites?", "src": "ISRO statement and news reports (AIR News, Business Standard), 30–31 Oct 2026"}
+);
+// @@NEWS-ABOVE@@
+const PASSAGES=[];
+PASSAGES.push(
+{"t": "The mangrove guard", "p": "Along many of India's coasts grow mangroves — trees that can live in salty water. Their tangled roots stand above the mud like stilts. When a cyclone strikes, these roots slow down the waves and hold the soil in place, so villages behind a mangrove forest suffer less damage. Mangroves are also nurseries: many fish and crabs lay their eggs among the roots, where the young are safe from bigger animals. Yet mangroves are often cut down to make space for farms and buildings. Scientists say that protecting them is cheaper than building concrete walls against the sea.", "qs": [{"q": "According to the passage, how do mangroves protect villages during a cyclone?", "o": ["They block the wind with their leaves", "Their roots slow the waves and hold the soil", "They absorb all the rain", "They warn people before the storm"], "a": 1, "e": "The passage says the roots \"slow down the waves and hold the soil in place\"."}, {"q": "Why does the passage call mangroves \"nurseries\"?", "o": ["Children plant them in schools", "Young fish and crabs grow safely among their roots", "They are grown in plant nurseries", "They grow very fast"], "a": 1, "e": "Many fish and crabs lay their eggs among the roots, where the young are safe."}, {"q": "Which statement would the writer most likely agree with?", "o": ["Mangroves should be replaced by concrete walls", "Protecting mangroves is a sensible, low-cost choice", "Mangroves are only useful for fish", "Cyclones do not affect coasts"], "a": 1, "e": "The last line says protecting mangroves is cheaper than building concrete walls — the writer supports protecting them."}]},
+{"t": "A village decides", "p": "In the village of Sundarpur, the well near the school had dried up. At the Gram Sabha meeting, everyone above 18 could speak. Some wanted a new borewell. An old farmer, Ramesh, pointed out that the village pond had filled with mud and could no longer store rainwater. \"If we clean the pond,\" he said, \"the water will seep into the ground and the wells will fill again.\" The Gram Panchayat agreed to try his idea before spending money on a borewell. By the next monsoon the pond was full, and so was the well.", "qs": [{"q": "Who could speak at the Gram Sabha meeting?", "o": ["Only the Sarpanch", "Everyone in the village above 18", "Only farmers", "Only teachers"], "a": 1, "e": "The passage says \"everyone above 18 could speak\"."}, {"q": "What was Ramesh's main idea?", "o": ["Dig a borewell quickly", "Clean the pond so rainwater refills the ground and wells", "Bring water from the city", "Close the school"], "a": 1, "e": "He suggested cleaning the pond so water would seep into the ground and refill the wells."}, {"q": "What does this story mainly show?", "o": ["Old ideas never work", "Listening to local knowledge can solve problems cheaply", "Borewells are always best", "Monsoons are unpredictable"], "a": 1, "e": "The village tried Ramesh's low-cost idea first, and it worked."}]},
+{"t": "Why we have a budget", "p": "Every family has a budget, even if nobody writes it down. Money comes in as salary or earnings, and goes out on food, rent, school fees and savings. If a family spends more than it earns, it must borrow, and borrowed money has to be returned with interest. A country is similar. The government earns mostly from taxes and spends on roads, schools, hospitals and defence. Each year the Finance Minister presents the Union Budget to Parliament, showing where the money will come from and where it will go. When a government spends more than it earns, the gap is called a fiscal deficit.", "qs": [{"q": "According to the passage, where does the government get most of its money?", "o": ["From selling land", "From taxes", "From banks abroad", "From printing notes"], "a": 1, "e": "\"The government earns mostly from taxes.\""}, {"q": "What is a fiscal deficit?", "o": ["Money saved by the government", "The gap when the government spends more than it earns", "A tax on families", "The interest a family pays"], "a": 1, "e": "The passage defines it as the gap when a government spends more than it earns."}, {"q": "Why does the writer compare a family to a country?", "o": ["To show that both must plan income and spending", "To show families pay no tax", "To say countries never borrow", "To explain cooking"], "a": 0, "e": "The comparison makes the idea of a budget easy to understand: both plan money coming in and going out."}]},
+{"t": "The honeybee's dance", "p": "When a honeybee finds a field full of flowers, it flies back to the hive and dances. In the \"waggle dance\", the bee walks in a straight line while shaking its body, then circles back and repeats. The direction of the straight line tells the other bees which way to fly, compared with the direction of the Sun. The longer the bee waggles, the farther away the flowers are. In this way, one bee can guide hundreds of others to food it has found. Scientists say this is one of the most remarkable examples of communication among animals.", "qs": [{"q": "What does the length of the waggle tell other bees?", "o": ["The colour of the flowers", "How far away the flowers are", "How many bees should go", "The time of day"], "a": 1, "e": "\"The longer the bee waggles, the farther away the flowers are.\""}, {"q": "The direction of the straight-line walk is compared with the direction of…", "o": ["the wind", "the Sun", "the hive door", "the nearest tree"], "a": 1, "e": "The direction is shown \"compared with the direction of the Sun\"."}, {"q": "Which is the best title for this passage?", "o": ["Bees Are Dangerous", "How Bees Talk with a Dance", "Flowers of India", "Making Honey at Home"], "a": 1, "e": "The whole passage explains how bees communicate the location of food by dancing."}]}
+);
+// @@PASSAGES-ABOVE@@
+const ETHICS=[{"t": "The extra change", "s": "You buy a notebook for ₹40 and pay with a ₹100 note. The busy shopkeeper gives you back ₹160 by mistake. Nobody else noticed.", "q": ["What would you do, and why?", "Would your answer change if the shopkeeper was rude to you?"]}, {"t": "The copied homework", "s": "Your best friend asks to copy your maths homework because she did not finish it. She says she will be punished if she has nothing to show.", "q": ["What would you do?", "How could you help your friend without copying?"]}, {"t": "The lost wallet", "s": "On the way back from school you find a wallet with ₹2,000 and an ID card, lying near the gate. You are already late for your class.", "q": ["What would you do?", "What is the right thing to do even if it takes more time?"]}, {"t": "The class monitor", "s": "You are the class monitor. Your closest friend talks during the silent period. The teacher asks you to write down the names of everyone who talked.", "q": ["Would you write your friend's name? Why?", "What makes a good leader fair?"]}, {"t": "The team selection", "s": "You are choosing a team for an inter-school quiz. Your cousin wants a place, but another girl who rarely gets chances scored higher in the trial.", "q": ["Whom would you pick, and why?", "How would you explain your choice to your cousin?"]}, {"t": "Water in the drought", "s": "Your society has a water shortage this summer. One family keeps washing its car every day with a hose pipe. They say they pay their bills, so it is their right.", "q": ["Do you agree with them? Why or why not?", "What could the society do that is fair to everyone?"]}, {"t": "The broken vase", "s": "While playing at a friend's house, your younger sister breaks a vase. Her friend's mother thinks the cat did it. Your sister is scared and looks at you.", "q": ["What would you do?", "How can you be honest and still be kind to your sister?"]}, {"t": "The new student", "s": "A new girl joins your class. She speaks a different language at home and some classmates laugh at her accent. Your friends want you to join them at lunch, away from her.", "q": ["What would you do?", "How might the new girl be feeling?"]}, {"t": "The prize mistake", "s": "You win first prize in a drawing competition. Later you realise the judge mixed up two entries, and the drawing that won was actually your classmate's.", "q": ["What would you do?", "Why might it be hard, and why might it still be right?"]}, {"t": "The plastic shortcut", "s": "Your school bans plastic bags. Your family is late for a picnic and the only snacks at the shop come in plastic packets.", "q": ["What would you do?", "Is breaking a good rule ever okay for a small reason? Why?"]}, {"t": "The secret", "s": "A friend tells you a secret and makes you promise not to tell anyone. Later you learn that the secret means she may be in danger.", "q": ["Would you keep the promise? Why?", "Whom could you tell, and how?"]}, {"t": "The shortcut through the park", "s": "There is a sign saying \"Please do not walk on the grass\" in the park. Everyone takes the shortcut across the grass anyway, and it is quicker for you too.", "q": ["Would you take the shortcut? Why?", "What would happen if everyone followed the sign — or nobody did?"]}];
 // ---------- Code-a-Bot levels: S start, B battery, # rock, * star to collect first ----------
 const BOT_LEVELS=[
  {t:'Level 1: First steps',x:'Robo needs his battery 🔋. Tap the arrows to build a program, then press Run.',max:6,map:['.....','.....','.....','.....','S..B.']},
@@ -1564,8 +1640,9 @@ const MISSIONS={
   {k:'robo',n:1,e:'🤖',t:'Do an activity in Robo Lab'},{k:'puzzles',n:2,e:'🧩',t:'Solve 2 chess puzzles'},
   {k:'games',n:1,e:'♞',t:'Finish a chess game against Robo-Knight'},{k:'daily',n:1,e:'✨',t:'Solve the chess Puzzle of the Day'},{k:'wisdom',n:1,e:'🪔',t:'Read today\'s mantra and Gita verse'}],
 };
-const QCATS=['India','History','World','Nature','Animals','Space','Physics','Chemistry','Biology','Maths','Reasoning','Spirituality'];
-const QICON={India:'🇮🇳',History:'🏛️',World:'🌍',Nature:'🌿',Animals:'🐾',Space:'🪐',Physics:'⚛️',Chemistry:'🧪',Biology:'🧬',Maths:'➗',Reasoning:'🧩',Spirituality:'🪔'};
+const QCATS=['India','History','World','Nature','Animals','Space','Physics','Chemistry','Biology','Maths','Reasoning','Spirituality','Polity','Economy','Environment','Culture','Current Affairs'];
+const CS_CATS=['Polity','Economy','Environment','Culture','Current Affairs']; // Civil Services Foundation (UPSC GS foundations)
+const QICON={India:'🇮🇳',History:'🏛️',World:'🌍',Nature:'🌿',Animals:'🐾',Space:'🪐',Physics:'⚛️',Chemistry:'🧪',Biology:'🧬',Maths:'➗',Reasoning:'🧩',Spirituality:'🪔',Polity:'⚖️',Economy:'💰',Environment:'🌳',Culture:'🎭','Current Affairs':'📰'};
 
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayNum=s=>Math.round(Date.parse(s+'T00:00:00Z')/864e5);
@@ -1614,7 +1691,7 @@ const ME=()=>PROFILES[WHO];
 function rankOf(xp){let r=0;for(let i=0;i<RANKS.length;i++)if(xp>=RANKS[i].xp)r=i;return r}
 function seeded(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
 // ---------- TODAY'S PLAN (daily portions; replaces random missions) ----------
-const PLAN_CAT={wtest:'Weekly test',robofact:'Robo Lab',robomaze:'Robo Lab',lessons:'Chess',puzzles:'Chess',games:'Chess',sprints:'Maths',dquiz:'Quiz',world:'Geography',match:'Geography',mem:'Memory',wisdom:'Wisdom',robo:'Robo Lab'};
+const PLAN_CAT={news:'Civil Services',ethics:'Civil Services',wtest:'Weekly test',robofact:'Robo Lab',robomaze:'Robo Lab',lessons:'Chess',puzzles:'Chess',games:'Chess',sprints:'Maths',dquiz:'Quiz',world:'Geography',match:'Geography',mem:'Memory',wisdom:'Wisdom',robo:'Robo Lab'};
 const DQ_SIZE=()=>20;
 function buildPlan(){
   const n=dayNum(today()),alt=n%2===0,roboDay=[2,5].includes(n%7),A=WHO==='aaranya';
@@ -1628,15 +1705,21 @@ function buildPlan(){
   plan.push({k:'wisdom',n:1,e:'🪔',t:'Today\'s mantra & Gita verse'});
   plan.push({k:'robofact',n:1,e:'💡',t:'Robo fact of the day'});
   plan.push({k:'robomaze',n:1,e:'🧭',t:'Today\'s robot maze'});
+  csPlan().forEach(m=>plan.push(m));
   if(WT_OPEN()&&!wtDone())plan.unshift({k:'wtest',n:1,e:'📋',t:'Weekly Olympiad test ('+WT_MINS()+' min)'});
   return plan;
 }
-function todaysMissions(){ensureDayBase();if(!prog.day.plan){prog.day.plan=buildPlan();prog.day.claimed={};prog.day.chest=false}
+function csPlan(){const out=[],N=latestNews();
+  if(N&&!(prog.newsRead||{})[N.d])out.push({k:'news',n:1,e:'📰',t:'News of the week'});
+  if(WHO==='avanya'&&!(prog.eth||{})[weekKey()])out.push({k:'ethics',n:1,e:'🤔',t:'What would you do? (this week)'});
+  return out}
+function todaysMissions(){ensureDayBase();if(!prog.day.plan){prog.day.plan=buildPlan();prog.day.claimed={};prog.day.chest=false;prog.day.csP=1}
+  if(!prog.day.csP){prog.day.csP=1;csPlan().forEach(m=>{if(!prog.day.plan.some(x=>x.k===m.k))prog.day.plan.push(m)});prog.day.chest=false}
   if(!prog.day.plan.some(m=>m.k==='robofact')){prog.day.plan=prog.day.plan.filter(m=>m.k!=='robo').concat([{k:'robofact',n:1,e:'💡',t:'Robo fact of the day'},{k:'robomaze',n:1,e:'🧭',t:'Today\'s robot maze'}]);const cl={};prog.day.plan.forEach((m,i)=>{if((prog.day.c[m.k]||0)>=m.n)cl[i]=1});prog.day.claimed=cl;prog.day.chest=false}
   const dq=prog.day.plan.find(m=>m.k==='dquiz');if(dq&&dq.n!==DQ_SIZE()){dq.n=DQ_SIZE();dq.t='Today\'s Quiz ('+DQ_SIZE()+' questions)';const cl={};prog.day.plan.forEach((m,i)=>{if((prog.day.c[m.k]||0)>=m.n)cl[i]=1});prog.day.claimed=cl;prog.day.chest=false}
   return prog.day.plan}
 function planGo(k){({lessons:()=>{const nl=LESSONS.findIndex((_,i)=>!prog.lessons[i]);openTask('lesson',nl<0?0:nl)},puzzles:()=>{const np=PUZZLES.findIndex((_,i)=>!prog.puzzles[i]);np<0?tab('puzzle'):openTask('puzzle',np)},games:()=>tab('play'),sprints:()=>openSprint(),dquiz:()=>openDailyQuiz(),robofact:()=>openRoboFact(),robomaze:()=>openDailyMaze(),wtest:()=>openWeeklyTest(),
-  world:()=>openWorldSetup(),match:()=>openMatch(),mem:()=>openMem(),wisdom:()=>openWisdom(),robo:()=>tab('robo')}[k]||(()=>tab('brain')))()}
+  news:()=>openNews(),ethics:()=>openEthics(),world:()=>openWorldSetup(),match:()=>openMatch(),mem:()=>openMem(),wisdom:()=>openWisdom(),robo:()=>tab('robo')}[k]||(()=>tab('brain')))()}
 function planFrac(){const pl=todaysMissions();return pl.reduce((a,m)=>a+Math.min(1,(prog.day.c[m.k]||0)/m.n),0)/pl.length}
 function logPlan(){const t=today(),pl=todaysMissions(),lg=prog.planLog||(prog.planLog={});const o={};
   pl.forEach(m=>{const cat=PLAN_CAT[m.k]||m.k;const f=Math.min(1,(prog.day.c[m.k]||0)/m.n);o[cat]=o[cat]===undefined?f:(o[cat]+f)/2});o._all=Math.round(planFrac()*100)/100;lg[t]=o}
@@ -1737,9 +1820,9 @@ function checkBadges(){
   if(Object.keys((prog.wis||{}).seenG||{}).length>=18)earnBadge('gita18');
 }
 // ---- per-subject daily tracking (time in minutes, scores as [right,total]) ----
-const STREAMS=['Maths & Logic','Science','General Knowledge','Geography','Memory','Chess','Coding & AI','Spirituality'];
-const SCOL={'Maths & Logic':'#7b5cff','Science':'#1fa2a8','General Knowledge':'#ffb020','Geography':'#2fbf71','Memory':'#ff7eb6','Chess':'#8a5a35','Coding & AI':'#4f7cff','Spirituality':'#e0794a'};
-const TOPIC2S={Maths:'Maths & Logic',Reasoning:'Maths & Logic',Physics:'Science',Chemistry:'Science',Biology:'Science',India:'General Knowledge',History:'General Knowledge',World:'General Knowledge',Nature:'General Knowledge',Animals:'General Knowledge',Space:'General Knowledge',Spirituality:'Spirituality'};
+const STREAMS=['Maths & Logic','Science','General Knowledge','Civil Services','Geography','Memory','Chess','Coding & AI','Spirituality'];
+const SCOL={'Maths & Logic':'#7b5cff','Science':'#1fa2a8','General Knowledge':'#ffb020','Geography':'#2fbf71','Memory':'#ff7eb6','Chess':'#8a5a35','Coding & AI':'#4f7cff','Spirituality':'#e0794a','Civil Services':'#0f766e'};
+const TOPIC2S={Maths:'Maths & Logic',Reasoning:'Maths & Logic',Physics:'Science',Chemistry:'Science',Biology:'Science',India:'General Knowledge',History:'General Knowledge',World:'General Knowledge',Nature:'General Knowledge',Animals:'General Knowledge',Space:'General Knowledge',Spirituality:'Spirituality',Polity:'Civil Services',Economy:'Civil Services',Environment:'Civil Services',Culture:'Civil Services','Current Affairs':'Civil Services'};
 function addScore(stream,r,t){if(!WHO||!t)return;const d=today();const day=prog.ds[d]||(prog.ds[d]={});const v=day[stream]||(day[stream]=[0,0]);v[0]+=r;v[1]+=t;save()}
 function pruneOld(){const cut=lastDays(120)[0];['dxp','mins','dq','dm','ds'].forEach(k=>{const m=prog[k]||{};Object.keys(m).forEach(d=>{if(d<cut)delete m[d]})})}
 function ensureDayBase(){const t=today();if(!prog.day||prog.day.date!==t){prog.day={date:t,c:{},claimed:{},chest:false}}}
@@ -1773,7 +1856,7 @@ function bump(k,n){
 }
 
 // ================= NAVIGATION =================
-const VIEWS=['testView','factView','wisdomView','parentView','pickView','homeView','chessView','learnList','puzzleList','brainView','sprintView','quizView','memView','matchView','roboView','botView','teachView','cardsView','trophyView','taskView','playView'];
+const VIEWS=['csView','testView','factView','wisdomView','parentView','pickView','homeView','chessView','learnList','puzzleList','brainView','sprintView','quizView','memView','matchView','roboView','botView','teachView','cardsView','trophyView','taskView','playView'];
 function show(id){for(const v of VIEWS)$(v).classList.toggle('hidden',v!==id);$('nav').classList.toggle('hidden',id==='pickView'||id==='parentView');window.scrollTo(0,0)}
 function stopAll(){stopTimer();stopSprint();memStop();try{if(typeof ttsStop==='function')ttsStop()}catch(e){}}
 function tab(name){
@@ -2058,7 +2141,7 @@ $('playHint').onclick=()=>{if(G.over||G.thinking||G.s.turn!=='w')return;const m=
 
 // ================= BRAIN HUB =================
 document.querySelectorAll('#brainView [data-g]').forEach(b=>b.onclick=()=>{
-  const g=b.dataset.g;if(g==='sprint')openSprint();if(g==='world')openWorldSetup();if(g==='oly')openQuizSetup();if(g==='mem')openMem();if(g==='match')openMatch();if(g==='wisdom')openWisdom();if(g==='dquiz')openDailyQuiz();if(g==='wtest')openWeeklyTest();
+  const g=b.dataset.g;if(g==='sprint')openSprint();if(g==='world')openWorldSetup();if(g==='oly')openQuizSetup();if(g==='mem')openMem();if(g==='match')openMatch();if(g==='wisdom')openWisdom();if(g==='dquiz')openDailyQuiz();if(g==='wtest')openWeeklyTest();if(g==='cs')openCS();
 });
 
 // ---------- MATH SPRINT ----------
@@ -2221,8 +2304,12 @@ function dailyQuizIds(){
     const byCat={};order.forEach(i=>{(byCat[OLY[i].c]=byCat[OLY[i].c]||[]).push(i)});const cats=sh(Object.keys(byCat));const out=[];
     while(out.length<k&&cats.some(c=>byCat[c].length)){for(const c of cats){if(out.length>=k)break;if(byCat[c].length)out.push(byCat[c].shift())}}return out};
   let ids=[];
-  if(want.hard)ids=ids.concat(pickFrom(pool.filter(i=>OLY[i].d===2),want.hard));
-  ids=ids.concat(pickFrom(pool.filter(i=>!OLY[i].d&&!ids.includes(i)),N-ids.length));
+  // Civil Services Foundation slots (Avanya 4, Aaranya 2); current-affairs questions only from the last 4 weeks
+  const csOk=i=>CS_CATS.includes(OLY[i].c)&&(!OLY[i].w||OLY[i].w>=lastDays(28)[0]);
+  ids=ids.concat(pickFrom(pool.filter(csOk),A?2:4));
+  if(want.hard)want.hard=Math.max(0,want.hard-Math.ceil(ids.length/2));
+  if(want.hard)ids=ids.concat(pickFrom(pool.filter(i=>OLY[i].d===2&&!ids.includes(i)&&!CS_CATS.includes(OLY[i].c)),want.hard));
+  ids=ids.concat(pickFrom(pool.filter(i=>!OLY[i].d&&!ids.includes(i)&&!CS_CATS.includes(OLY[i].c)),N-ids.length));
   if(ids.length<N)ids=ids.concat(pickFrom(pool.filter(i=>!ids.includes(i)),N-ids.length)); // e.g. Challenge all mastered → use Standard
   ids=sh(ids);if(ids.length<N)ids=ids.concat(genFill(N-ids.length,A)); // bank used up → freshly generated maths & reasoning (never repeats)
   prog.day.dqIds=ids;prog.day.dqPos=0;recDQ();save();return prog.day.dqIds;
@@ -2235,6 +2322,46 @@ function openDailyQuiz(){
   runQuiz({kind:'dquiz',title:'📝 Today ('+pos+'/'+ids.length+' done)',qs,offset:pos,total:ids.length});
 }
 
+// ---------- CIVIL SERVICES FOUNDATION ----------
+const latestNews=()=>NEWS.filter(n=>n.d<=today()).sort((a,b)=>a.d<b.d?1:-1)[0];
+function csCount(){const ids=quizPool().filter(i=>CS_CATS.includes(OLY[i].c));return{all:ids.length,done:ids.filter(i=>(prog.qok||{})[i]).length}}
+function openCS(){stopAll();show('csView');const N=latestNews(),c=csCount(),A=WHO==='aaranya',wk=weekKey(),E=(prog.eth||{})[wk];
+  let h='<div class="card"><h2>🏛️ Civil Services Foundation</h2><p>The building blocks of how India works: our Constitution, money and the economy, the environment, our art and culture, and what is happening in the news.</p>'+
+  (N?'<button class="big g1" id="csNews" style="width:100%">'+N.e+' News of the week'+((prog.newsRead||{})[N.d]?' ✅':'')+'<small>'+esc(N.t)+'</small></button>':'')+
+  (A?'':'<button class="big g2" id="csEth" style="width:100%">🤔 What would you do?'+(E?' ✅':'')+'<small>'+(E?'You shared your thinking this week':'A new situation to think about this week')+'</small></button>')+
+  '<h3>Practise a topic</h3><div class="row" style="flex-wrap:wrap">'+CS_CATS.filter(x=>x!=='Current Affairs').map(x=>'<button class="btn alt" data-csq="'+x+'">'+QICON[x]+' '+x+'</button>').join('')+'</div>'+
+  '<p class="tip">'+c.done+' of '+c.all+' Civil Services questions mastered ✅</p><button class="btn alt" data-back="brain" style="width:100%">⬅ Back</button></div>';
+  $('csBody').innerHTML=h;
+  if($('csNews'))$('csNews').onclick=openNews;if($('csEth'))$('csEth').onclick=openEthics;
+  document.querySelectorAll('[data-csq]').forEach(b=>b.onclick=()=>{QM.cat=b.dataset.csq;openQuizSetup()});
+}
+function openNews(){stopAll();show('csView');const N=latestNews();if(!N){openCS();return}
+  const qs=OLY.map((q,i)=>i).filter(i=>OLY[i].w===N.d&&quizPool().includes(i));
+  let h='<div class="card"><h2>'+N.e+' News of the week</h2><h3>'+esc(N.t)+'</h3>'+N.b.split('\n\n').map(x=>'<p style="line-height:1.55">'+esc(x)+'</p>').join('')+
+  (N.think?'<p class="tip">💭 '+esc(N.think)+'</p>':'')+'<p style="font-size:.75rem;opacity:.6">Source: '+esc(N.src)+'</p>'+
+  (TTS.on?'<button class="btn alt" id="nwSay" style="width:100%;margin-bottom:6px">🔊 Read it to me</button>':'')+
+  '<button class="btn" id="nwGo" style="width:100%">'+(qs.length?'✅ I\'ve read it — ask me '+qs.length+' questions':'✅ I\'ve read it')+'</button>'+
+  '<button class="btn alt" id="nwBack" style="width:100%;margin-top:6px">⬅ Back</button></div>';
+  $('csBody').innerHTML=h;
+  if($('nwSay'))$('nwSay').onclick=()=>ttsSay(meaningItems(N.t+'. '+N.b),'news');
+  $('nwBack').onclick=openCS;
+  $('nwGo').onclick=()=>{try{ttsStop()}catch(e){}const first=!(prog.newsRead||{})[N.d];(prog.newsRead=prog.newsRead||{})[N.d]=1;save();if(first){addXP(10,'News of the week');bump('news')}
+    if(!qs.length){openCS();return}
+    runQuiz({kind:'quiz',title:'📰 News quiz',qs:qs.map(i=>{const q=OLY[i];const o=shuffle([0,1,2,3]);return{id:i,cat:q.c,text:q.q,opts:o.map(k=>q.o[k]),ans:o.indexOf(q.a),explain:q.e}})})};
+}
+function ethicsIdx(){const used=new Set(Object.values(prog.eth||{}).map(x=>x.i));const w=Math.floor((new Date(weekKey()+'T00:00:00')-new Date('2026-12-07T00:00:00'))/(7*864e5));
+  for(let k=0;k<ETHICS.length;k++){const i=((w+k)%ETHICS.length+ETHICS.length)%ETHICS.length;if(!used.has(i))return i}return ((w%ETHICS.length)+ETHICS.length)%ETHICS.length}
+function openEthics(){stopAll();show('csView');const wk=weekKey(),E=(prog.eth||{})[wk],i=E?E.i:ethicsIdx(),X=ETHICS[i];
+  let h='<div class="card"><h2>🤔 What would you do?</h2><h3>'+esc(X.t)+'</h3><p style="line-height:1.55">'+esc(X.s)+'</p><ul style="padding-left:20px;line-height:1.5">'+X.q.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+  '<p style="font-size:.85rem;opacity:.75">There is no right or wrong answer here — what matters is how you think it through. Papa and Mumma will read it and talk about it with you.</p>'+
+  '<textarea id="ethAns" rows="6" style="width:100%;box-sizing:border-box;border-radius:12px;border:1px solid #ddd;padding:10px;font:inherit" placeholder="Write what you would do and why…">'+esc(E?E.a:'')+'</textarea>'+
+  '<button class="btn" id="ethSave" style="width:100%;margin-top:8px">'+(E?'💾 Update my answer':'✅ Share my thinking')+'</button><button class="btn alt" id="ethBack" style="width:100%;margin-top:6px">⬅ Back</button></div>';
+  $('csBody').innerHTML=h;$('ethBack').onclick=openCS;
+  $('ethSave').onclick=()=>{const a=$('ethAns').value.trim();if(a.length<30){toast('Write a little more — at least two sentences 🙂');return}
+    const first=!E;(prog.eth=prog.eth||{})[wk]={i,a:a.slice(0,1500),d:today(),t:X.t,s:X.s,q:X.q.join(' ')};const ks=Object.keys(prog.eth).sort();while(ks.length>12)delete prog.eth[ks.shift()];save();
+    if(first){addXP(15,'Thinking it through');bump('ethics')}toast('Saved — thoughtful work! 🌟');openCS()};
+}
+
 // ---------- WEEKLY OLYMPIAD TEST ----------
 const fmtD=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 function weekKey(d){const x=d?new Date(d+'T00:00:00'):new Date();x.setDate(x.getDate()-(x.getDay()+6)%7);return fmtD(x)} // Monday of the week
@@ -2245,9 +2372,9 @@ function WT_MINS(){const w=Math.floor((new Date(weekKey()+'T00:00:00')-new Date(
 const WT_OPEN=()=>[0,6].includes(new Date().getDay()); // Saturday & Sunday
 const wtDone=()=>(prog.wt||{})[weekKey()];
 // Questions per section scale with the test length (60 min = the full Olympiad paper).
-const WT_Q={aaranya:{30:[5,5,5,3],45:[7,8,7,4],60:[10,10,10,5]},avanya:{30:[7,10,5,3],45:[11,15,8,4],60:[15,20,10,5]}};
+const WT_Q={aaranya:{30:[5,5,5,3,2],45:[7,8,7,4,3],60:[10,10,10,5,3]},avanya:{30:[7,10,5,3,4],45:[11,15,8,4,5],60:[15,20,10,5,5]}}; // [reasoning, maths, week's topics, achievers, civil services]
 function WT_SPEC(){const A=WHO==='aaranya',mins=WT_MINS(),n=WT_Q[A?'aaranya':'avanya'][mins];
-  return{mins,secs:[{k:'lr',n:'Logical Reasoning',q:n[0],m:1},{k:'mr',n:'Mathematical Reasoning',q:n[1],m:1},{k:'wk',n:'This week\'s topics',q:n[2],m:1},{k:'ach',n:A?'Achievers — think harder!':'Achievers',q:n[3],m:A?2:3}]}}
+  return{mins,secs:[{k:'lr',n:'Logical Reasoning',q:n[0],m:1},{k:'mr',n:'Mathematical Reasoning',q:n[1],m:1},{k:'wk',n:'This week\'s topics',q:n[2],m:1},{k:'ach',n:A?'Achievers — think harder!':'Achievers',q:n[3],m:A?2:3},{k:'cs',n:'Civil Services Foundation',q:n[4],m:1}].concat(A?[]:[{k:'rc',n:'Reading comprehension',q:3,m:1}])}}
 
 // --- question builders ---
 function mcqNum(text,ans,steps,explain){ans=Number(ans);const ds=shuffle([1,-1,2,-2,10,-10,5,-5,3,-3,ans>=20?Math.round(ans/10):4,ans>=300?100:6,ans>=300?-100:-6]);const o=[ans];
@@ -2328,7 +2455,10 @@ function buildWeeklyTest(){
   S.secs.forEach(sec=>{let qs=[];
     if(sec.k==='lr'){qs=take(pool.filter(i=>OLY[i].c==='Reasoning'&&!OLY[i].d),Math.round(sec.q/3));fill(qs,sec.q,()=>genLR(!A))}
     if(sec.k==='mr'){qs=take(pool.filter(i=>OLY[i].c==='Maths'&&!OLY[i].d),Math.round(sec.q*0.4));fill(qs,qs.length+Math.ceil((sec.q-qs.length)/2),()=>genWord(!A));fill(qs,sec.q,()=>genMR(!A))}
-    if(sec.k==='wk'){const gk=pool.filter(i=>!['Maths','Reasoning'].includes(OLY[i].c)&&(A||true));
+    if(sec.k==='cs'){qs=take(pool.filter(i=>CS_CATS.includes(OLY[i].c)&&(!OLY[i].w||OLY[i].w>=lastDays(35)[0])),sec.q)}
+    if(sec.k==='rc'){const used=prog.pasUsed||{};let pi=PASSAGES.findIndex((_,j)=>!used[j]);if(pi<0)pi=Math.floor(Math.random()*PASSAGES.length);
+      if(PASSAGES.length){const P=PASSAGES[pi];qs=P.qs.map(x=>{const o=shuffle([0,1,2,3]);return{pas:P.p,pt:P.t,pi,text:x.q,opts:o.map(k=>x.o[k]),ans:o.indexOf(x.a),explain:x.e}})}}
+    if(sec.k==='wk'){const gk=pool.filter(i=>!['Maths','Reasoning'].concat(CS_CATS).includes(OLY[i].c));
       const inWeek=gk.filter(i=>weekIds.has(i)||wrongSet.has(i));qs=take(inWeek.length>=sec.q?inWeek:gk,sec.q);if(qs.length<sec.q)qs=qs.concat(take(gk,sec.q-qs.length))}
     if(sec.k==='ach'){if(A){qs=take(pool.filter(i=>OLY[i].c==='Maths'&&OLY[i].y),2);fill(qs,Math.min(sec.q-1,4),()=>genWord(false));fill(qs,sec.q,()=>{const g=genLR(true);return g})}
       else{qs=take(OLY.map((q,i)=>i).filter(i=>OLY[i].d===2&&['Maths','Reasoning'].includes(OLY[i].c)),3);fill(qs,sec.q,()=>{if(Math.random()<.5)return genWord(true);const q=sprintQ(4);return mcqNum(q.text.replace('→  x','→ x = ?')+(/[=→]/.test(q.text)?'':' = ?'),q.ans,q.steps)})}}
@@ -2337,7 +2467,7 @@ function buildWeeklyTest(){
 }
 
 let WTI=null;
-function wtSecOf(i){const S=WT_SPEC();let c=0;for(const s of S.secs){if(i<c+s.q)return{s,first:c};c+=s.q}return{s:S.secs[S.secs.length-1],first:0}}
+function wtSecOf(i){const S=WT_SPEC(),C=prog.wtCur,k=C&&C.qs[i]&&C.qs[i].sec;const s=S.secs.find(x=>x.k===k)||S.secs[0];return{s,first:C?C.qs.findIndex(q=>q.sec===s.k):0}}
 function openWeeklyTest(){stopAll();show('testView');renderTestHome()}
 function renderTestHome(){
   const S=WT_SPEC(),tq=S.secs.reduce((a,s)=>a+s.q,0),tm=S.secs.reduce((a,s)=>a+s.q*s.m,0),done=wtDone(),cur=prog.wtCur&&prog.wtCur.wk===weekKey()?prog.wtCur:null;
@@ -2371,6 +2501,7 @@ function drawTestQ(){
   C.v=C.v||[];const wait=C.a[i]<0&&!C.v[i]?(A?5:4):0; // reading pause before the options unlock (first visit only)
   let h='<div class="card"><div class="qbar"><span>Section '+(WT_SPEC().secs.findIndex(x=>x.k===s.k)+1)+': '+s.n+'</span><span id="wtTime">⏱ '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'</span></div>'+
     '<p style="opacity:.7;margin:4px 0">Question '+(i+1)+' of '+C.qs.length+' · '+s.m+' mark'+(s.m>1?'s':'')+(C.f[i]?' · 🚩 flagged':'')+'</p>'+
+    (q.pas?'<div style="background:#f6f3ff;border-radius:12px;padding:10px;margin:6px 0;line-height:1.5;font-size:.92rem;max-height:40vh;overflow:auto"><b>📖 '+esc(q.pt)+'</b><br>'+esc(q.pas)+'</div>':'')+
     '<h3 style="white-space:pre-line">'+esc(q.text)+'</h3>'+(A&&TTS.on?'<button class="btn alt" id="wtSay" style="margin:0 0 6px">🔊 Read it to me</button>':'')+
     (wait?'<div id="wtRead" style="font-size:.8rem;opacity:.75;margin:2px 0 4px">📖 Read carefully… <span class="mb" style="display:inline-block;width:120px;vertical-align:middle"><i id="wtReadBar" style="width:0%;transition:width '+wait+'s linear"></i></span></div>':'')+
     '<div id="wtOpts">'+q.opts.map((o,k)=>'<button class="opt'+(C.a[i]===k?' picked':'')+'" data-k="'+k+'"'+(wait?' disabled style="opacity:.45"':'')+'>'+String.fromCharCode(65+k)+'.  '+esc(o)+'</button>').join('')+'</div>'+
@@ -2391,13 +2522,13 @@ function drawTestQ(){
 }
 function submitTest(auto){
   if(WTI){clearInterval(WTI);WTI=null}const C=prog.wtCur;if(!C)return;const S=WT_SPEC();
-  const sec=S.secs.map(s=>({k:s.k,n:s.n,r:0,t:s.q,s:0,m:s.q*s.m}));let score=0;const rev=[];
-  C.qs.forEach((q,j)=>{const si=S.secs.findIndex(s=>s.k===q.sec),sm=S.secs[si].m,ok=C.a[j]===q.ans;if(ok){sec[si].r++;sec[si].s+=sm;score+=sm}
+  const sec=S.secs.map(s=>{const t=C.qs.filter(q=>q.sec===s.k).length;return{k:s.k,n:s.n,r:0,t,s:0,m:t*s.m}}).filter(x=>x.t);let score=0;const rev=[];
+  C.qs.forEach((q,j)=>{const si=sec.findIndex(s=>s.k===q.sec),sm=S.secs.find(s=>s.k===q.sec).m,ok=C.a[j]===q.ans;if(ok){sec[si].r++;sec[si].s+=sm;score+=sm}if(q.pas)(prog.pasUsed=prog.pasUsed||{})[q.pi]=1;
     if(q.id!==undefined){prog.seen[q.id]=1;if(q.cat){const st=prog.qstats[q.cat]||(prog.qstats[q.cat]={r:0,t:0});st.t++;if(ok)st.r++}
       prog.wrong=(prog.wrong||[]).filter(x=>x!==q.id);if(!ok){prog.wrong.push(q.id);if(prog.wrong.length>20)prog.wrong.shift()}else prog.qok[q.id]=1}
     addScore(q.cat?(TOPIC2S[q.cat]||'General Knowledge'):'Maths & Logic',ok?1:0,1);
-    if(!ok)rev.push({n:j+1,sec:S.secs[si].n,q:q.text,mine:C.a[j]>=0?q.opts[C.a[j]]:'(not answered)',right:q.opts[q.ans],why:q.explain||'',steps:q.steps||null})});
-  const max=S.secs.reduce((a,s)=>a+s.q*s.m,0),pct=Math.round(score/max*100),mins=Math.max(1,Math.round(C.el/60));
+    if(!ok)rev.push({n:j+1,sec:sec[si].n,q:(q.pas?'('+q.pt+') ':'')+q.text,mine:C.a[j]>=0?q.opts[C.a[j]]:'(not answered)',right:q.opts[q.ans],why:q.explain||'',steps:q.steps||null})});
+  const max=sec.reduce((a,s)=>a+s.m,0),pct=Math.round(score/max*100),mins=Math.max(1,Math.round(C.el/60));
   prog.wt=prog.wt||{};prog.wt[C.wk]={d:today(),s:score,m:max,p:pct,mins,sec:sec.map(x=>({k:x.k,n:x.n,r:x.r,t:x.t,s:x.s,m:x.m})),
     wq:rev.filter(r=>r.why).slice(0,8).map(r=>({q:r.q,a:r.right}))};
   prog.wtRev={wk:C.wk,score,max,pct,mins,sec,rev};prog.wtCur=null;
@@ -2756,13 +2887,14 @@ $('cardNext').onclick=()=>{if(CD.i<DECK.length-1){CD.i++;drawCard()}else{confett
 
 
 // ================= ACTIVITY TRACKING & PARENT BOARD =================
-const AREA={testView:'Brain games',chessView:'Chess',learnList:'Chess',puzzleList:'Chess',taskView:'Chess',playView:'Chess',brainView:'Brain games',sprintView:'Brain games',quizView:'Brain games',memView:'Brain games',matchView:'Brain games',roboView:'Robo Lab',botView:'Robo Lab',teachView:'Robo Lab',cardsView:'Robo Lab',factView:'Robo Lab',wisdomView:'Wisdom'};
+const AREA={csView:'Brain games',testView:'Brain games',chessView:'Chess',learnList:'Chess',puzzleList:'Chess',taskView:'Chess',playView:'Chess',brainView:'Brain games',sprintView:'Brain games',quizView:'Brain games',memView:'Brain games',matchView:'Brain games',roboView:'Robo Lab',botView:'Robo Lab',teachView:'Robo Lab',cardsView:'Robo Lab',factView:'Robo Lab',wisdomView:'Wisdom'};
 setInterval(()=>{if(WHO&&document.visibilityState==='visible'){const t=today();prog.mins[t]=(prog.mins[t]||0)+1;
   const v=VIEWS.find(x=>!$(x).classList.contains('hidden'));const a=AREA[v];if(a)prog.area[a]=(prog.area[a]||0)+1;
   const sj=curSubject(v);if(sj){const dd=prog.dm[t]||(prog.dm[t]={});dd[sj]=(dd[sj]||0)+1}save()}},60000);
 function curSubject(v){
   if(['chessView','learnList','puzzleList','taskView','playView'].includes(v))return 'Chess';
   if(v==='sprintView')return 'Maths & Logic';
+  if(v==='csView')return 'Civil Services';
   if(v==='testView'){const C=prog.wtCur;if(!C)return null;const q=C.qs[C.i];return q&&q.cat?(TOPIC2S[q.cat]||'General Knowledge'):'Maths & Logic'}
   if(v==='quizView'){if(Q&&!$('quizRun').classList.contains('hidden')){if(Q.kind==='world')return 'Geography';const it=Q.qs[Q.i];return (it&&TOPIC2S[it.cat])||'General Knowledge'}return null}
   if(v==='memView')return 'Memory';if(v==='matchView')return 'Geography';if(v==='wisdomView')return 'Spirituality';
@@ -2776,7 +2908,7 @@ function snapshot(id,p){
   return{v:1,id,at:Date.now(),xp:p.xp,streak:p.streak||0,lastDay:p.lastDay,badges:Object.keys(p.badges||{}).length,
     lessons:Object.keys(p.lessons||{}).length,puzzles:Object.keys(p.puzzles||{}).length,score:p.score,hunts:p.hunts||0,
     sb:p.sprintBest||{},mem:p.memBest||0,qs,ct:p.correctTotal||0,bot:Object.keys(p.bot||{}).length,cards:Object.keys(p.cardsSeen||{}).length,
-    wt:(()=>{const o={};Object.keys(p.wt||{}).sort().slice(-10).forEach(k=>o[k]=p.wt[k]);return o})(),dxp:pickMap(p.dxp),mins:pickMap(p.mins),rounds:p.rounds||{},ws:p.ws||{},pz:p.pz||{s:0,f:0},area:p.area||{},sh:(p.sh||[]).slice(-30),mh:(p.mh||[]).slice(-12),dq:pickMap(p.dq),dm:pickMap(p.dm),ds:pickMap(p.ds),planLog:pickMap(p.planLog),wisDays:lastDays(14).filter(d=>((p.wis||{}).m||{})[d]||((p.wis||{}).g||{})[d]).length,gitaTotal:Object.keys((p.wis||{}).seenG||{}).length,wr:(p.wrong||[]).slice(-8),hst:p.hst||{r:0,t:0},teach:!!(p.badges||{}).teach,today:p.day&&p.day.date===today()?Object.keys(p.day.claimed||{}).length:0};
+    eth:(()=>{const o={};Object.keys(p.eth||{}).sort().slice(-4).forEach(k=>o[k]=p.eth[k]);return o})(),newsRead:p.newsRead||{},wt:(()=>{const o={};Object.keys(p.wt||{}).sort().slice(-10).forEach(k=>o[k]=p.wt[k]);return o})(),dxp:pickMap(p.dxp),mins:pickMap(p.mins),rounds:p.rounds||{},ws:p.ws||{},pz:p.pz||{s:0,f:0},area:p.area||{},sh:(p.sh||[]).slice(-30),mh:(p.mh||[]).slice(-12),dq:pickMap(p.dq),dm:pickMap(p.dm),ds:pickMap(p.ds),planLog:pickMap(p.planLog),wisDays:lastDays(14).filter(d=>((p.wis||{}).m||{})[d]||((p.wis||{}).g||{})[d]).length,gitaTotal:Object.keys((p.wis||{}).seenG||{}).length,wr:(p.wrong||[]).slice(-8),hst:p.hst||{r:0,t:0},teach:!!(p.badges||{}).teach,today:p.day&&p.day.date===today()?Object.keys(p.day.claimed||{}).length:0};
 }
 const enc=o=>'QC1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function dec(txt){const m=(txt||'').match(/QC1:([A-Za-z0-9+/=]+)/);if(!m)return null;try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return o&&o.v===1&&PROFILES[o.id]?o:null}catch(e){return null}}
@@ -2848,6 +2980,7 @@ function renderParent(){
       days.map(d=>{const m=s.mins[d]||0;return '<div style="flex:1;text-align:center;font-size:.7rem"><div style="height:'+Math.round(m/maxv*64)+'px;background:'+(m?'var(--accent)':'#eee')+';border-radius:6px 6px 0 0;min-height:3px"></div>'+(m?m+'m':'')+'<br>'+['Su','Mo','Tu','We','Th','Fr','Sa'][new Date(d+'T00:00:00').getDay()]+'</div>'}).join('')+'</div>';
     h+=insightsHTML(s,P.name);
     h+=testsHTML(s,P.name);
+    h+=csHTML(s,P.name);
     h+=trendsHTML(s,P.name);
     h+=questionsHTML(s,P.name);
     h+='<details style="margin-top:10px"><summary style="font-weight:700;cursor:pointer">More details</summary>';
@@ -2979,6 +3112,12 @@ function heatmap(s){
   return h+cells.join('')+'</div><div style="font-size:.7rem;opacity:.65;margin-top:4px">Each square is a day: columns are weeks (oldest on the left), rows run Sunday to Saturday. Darker = more minutes.</div>';
 }
 
+function csHTML(s,name){
+  const N=latestNews(),ks=Object.keys(s.eth||{}).sort().reverse();let h='<h3>🏛️ Civil Services Foundation</h3>';
+  if(N)h+='<p style="font-size:.88rem">📰 News of the week ("'+esc(N.t)+'"): '+((s.newsRead||{})[N.d]?'<b style="color:#1d9a5b">read ✅</b>':'<span style="color:#b07400">not read yet</span>')+'</p>';
+  if(ks.length){const k=ks[0],E=s.eth[k],X=ETHICS[E.i]||{t:'',s:''};h+='<div style="background:#f6f3ff;border-radius:12px;padding:10px;font-size:.88rem;line-height:1.5"><b>🤔 '+esc(X.t)+'</b> <span style="opacity:.6">(week of '+shortDay(k)+')</span><br><i>'+esc(X.s)+'</i><br><br>'+name+' wrote: “'+esc(E.a)+'”<br><span style="opacity:.7">💬 Talk about it together: '+esc((X.q||[]).join(' '))+'</span></div>'}
+  else if(name==='Avanya')h+='<p style="opacity:.7;font-size:.85rem">No "What would you do?" answer yet this week.</p>';
+  return h}
 function testsHTML(s,name){
   const ks=Object.keys(s.wt||{}).sort().reverse();
   let h='<h3>📋 Weekly Olympiad tests</h3>';
@@ -2992,7 +3131,7 @@ function testsHTML(s,name){
   return h;
 }
 function planGrid(s){
-  const days=lastDays(14),cats=['Weekly test','Chess','Maths','Quiz','Geography','Memory','Wisdom','Robo Lab'].filter(c=>days.some(d=>((s.planLog||{})[d]||{})[c]!==undefined));
+  const days=lastDays(14),cats=['Weekly test','Civil Services','Chess','Maths','Quiz','Geography','Memory','Wisdom','Robo Lab'].filter(c=>days.some(d=>((s.planLog||{})[d]||{})[c]!==undefined));
   if(!cats.length)return '<p style="opacity:.7;font-size:.85rem">The daily plan grid fills in as she completes her daily plans.</p>';
   const col=v=>v===undefined?'#f4f2f8':v>=1?'#2fbf71':v>=0.5?'#9be3b9':v>0?'#ffd98a':'#ffc9c9';
   let h='<div style="overflow-x:auto"><table style="border-collapse:separate;border-spacing:2px;font-size:.66rem;width:100%"><tr><td></td>'+days.map(d=>'<td style="text-align:center;opacity:.7">'+shortDay(d).replace(' ','<br>')+'</td>').join('')+'</tr>';

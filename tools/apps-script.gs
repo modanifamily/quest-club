@@ -183,6 +183,14 @@ function kidSection_(kid, rec) {
     if (T.wq && T.wq.length) h += '<p style="margin:6px 0 0;font-size:13px"><b>From the test, worth talking through:</b></p><ul style="margin:2px 0 0;padding-left:20px;font-size:13px;line-height:1.5">' + T.wq.slice(0, 5).map(q => '<li>' + esc_(q.q) + ' → <span style="color:#1d7a49">' + esc_(q.a) + '</span></li>').join('') + '</ul>';
   }
 
+  // Civil Services Foundation: news of the week + "What would you do?" (Avanya)
+  const newsRead = Object.keys(p.newsRead || {}).filter(d => wk.includes(d)).length > 0;
+  const ethK = Object.keys(p.eth || {}).filter(k => wk.includes(k) || k === wk[0])[0];
+  h += '<h3 style="margin:14px 0 6px;color:#2d2a4a">🏛️ Civil Services Foundation</h3><p style="margin:0 0 6px">📰 News of the week: ' + (newsRead ? '<b style="color:#1d9a5b">read ✅</b>' : '<span style="color:#d64545">not read</span>') + '</p>';
+  if (ethK) { const E = p.eth[ethK];
+    h += '<div style="background:#f6f3ff;border-radius:10px;padding:10px;font-size:13px;line-height:1.5"><b>🤔 What would you do? — ' + esc_(E.t || '') + '</b><br><i>' + esc_(E.s || '') + '</i><br><br>' + kid.name + ' wrote: “' + esc_(E.a || '') + '”' + (E.q ? '<br><span style="color:#666">💬 Dinner-table questions: ' + esc_(E.q) + '</span>' : '') + '</div>'; }
+  else if (kid.id === 'avanya') h += '<p style="margin:0;color:#b07400">No "What would you do?" answer this week.</p>';
+
   // Day by day
   h += '<h3 style="margin:14px 0 6px;color:#2d2a4a">🗓️ Day by day</h3><table style="border-collapse:collapse;width:100%;font-size:13px"><tr style="background:#f4f1ff"><th align="left" style="padding:5px 6px">Day</th><th align="right" style="padding:5px 6px">Plan done</th><th align="right" style="padding:5px 6px">Daily quiz</th><th align="right" style="padding:5px 6px">Time</th></tr>';
   wk.forEach(d => { const L = (p.planLog || {})[d], q = (p.dq || {})[d], m = (p.mins || {})[d] || 0, pc = L ? Math.round((L._all || 0) * 100) : null;
@@ -190,7 +198,7 @@ function kidSection_(kid, rec) {
   h += '</table><p style="margin:4px 0 0;font-size:12px;color:#888">"Daily quiz" counts every quiz question answered that day (Today\'s Quiz plus free practice).</p>';
 
   // Time and score by subject: this week vs last week
-  const SUBJ = ['Maths & Logic', 'Science', 'General Knowledge', 'Geography', 'Memory', 'Chess', 'Coding & AI', 'Spirituality'];
+  const SUBJ = ['Maths & Logic', 'Science', 'General Knowledge', 'Civil Services', 'Geography', 'Memory', 'Chess', 'Coding & AI', 'Spirituality'];
   const agg = (days, k) => { let m = 0, r = 0, t = 0; days.forEach(d => { m += ((p.dm || {})[d] || {})[k] || 0; const v = ((p.ds || {})[d] || {})[k]; if (v) { r += v[0]; t += v[1]; } }); return { m: m, s: t >= 3 ? Math.round(r / t * 100) : null }; };
   const subjRows = SUBJ.map(k => { const a = agg(wk, k), b = agg(pw, k); if (!a.m && !b.m && a.s === null && b.s === null) return ''; 
     const ar = (x, y) => (x === null || y === null) ? '' : x > y ? ' <span style="color:#1d9a5b">▲</span>' : x < y ? ' <span style="color:#d64545">▼</span>' : '';
@@ -219,7 +227,7 @@ function kidSection_(kid, rec) {
   const pl = wk.map(d => (p.planLog || {})[d]).filter(Boolean);
   const plFull = pl.filter(x => x._all >= 1).length, plAvg = Math.round(pl.reduce((a, x) => a + (x._all || 0), 0) / 7 * 100);
   tips.unshift('📋 <b>Daily plan:</b> fully completed on ' + plFull + ' of 7 days; on average ' + plAvg + '% of each day\'s plan was done.' + (plFull >= 5 ? ' Great routine!' : plFull <= 2 ? ' A fixed daily slot could help.' : ''));
-  const cats = ['Weekly test', 'Chess', 'Maths', 'Quiz', 'Geography', 'Memory', 'Wisdom', 'Robo Lab'];
+  const cats = ['Weekly test', 'Civil Services', 'Chess', 'Maths', 'Quiz', 'Geography', 'Memory', 'Wisdom', 'Robo Lab'];
   const catRows = cats.map(c => { const v = wk.map(d => ((p.planLog || {})[d] || {})[c]).filter(x => x !== undefined); if (!v.length) return ''; const pc = Math.round(v.reduce((a, x) => a + x, 0) / v.length * 100);
     return '<tr><td style="padding:4px 6px">' + c + '</td><td style="padding:4px 6px;width:55%"><div style="background:#eee;border-radius:6px;height:10px"><div style="background:' + (pc >= 80 ? '#1d9a5b' : pc >= 50 ? '#d98c00' : '#d64545') + ';height:10px;border-radius:6px;width:' + pc + '%"></div></div></td><td align="right" style="padding:4px 6px"><b>' + pc + '%</b></td></tr>'; }).join('');
   if (catRows) h += '<h3 style="margin:14px 0 6px;color:#2d2a4a">📋 Daily plan completion by category (this week)</h3><table style="border-collapse:collapse;width:100%;font-size:13px">' + catRows + '</table>';
