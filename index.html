@@ -222,7 +222,7 @@
       <button class="big g2" data-g="dquiz">📝 Today's Quiz<small>Your daily set — new questions every day</small></button>
       <button class="big g1" data-g="sprint">⚡ Math Sprint<small>How many sums can you solve in 60 seconds?</small></button>
       <button class="big g2" data-g="world">🌍 World Explorer<small>Flags, capitals and continents</small></button>
-      <button class="big g4" data-g="cs">🏛️ Civil Services Foundation<small>News of the week · Constitution · Economy · Environment · Culture</small></button>
+      <button class="big g4" data-g="cs">🏛️ Civil Services Foundation<small>Daily news · Constitution · Economy · Environment · Culture</small></button>
       <button class="big g5" data-g="wtest">📋 Weekly Olympiad Test<small>Saturday &amp; Sunday · Olympiad-style paper with a timer</small></button>
       <button class="big g3" data-g="oly">🏅 Quiz Master — free practice<small>Pick any topic: India, History, Space, Physics, Spirituality and more</small></button>
       <button class="big g4" data-g="mem">🧩 Memory Grid<small>Remember the glowing squares</small></button>
@@ -1710,11 +1710,12 @@ function buildPlan(){
   return plan;
 }
 function csPlan(){const out=[],N=latestNews();
-  if(N&&!(prog.newsRead||{})[N.d])out.push({k:'news',n:1,e:'📰',t:'News of the week'});
+  if(N&&!(prog.newsRead||{})[N.d])out.push({k:'news',n:1,e:'📰',t:N.d===today()?'Today\'s news':'Latest news ('+shortDay(N.d)+')'});
   if(WHO==='avanya'&&!(prog.eth||{})[weekKey()])out.push({k:'ethics',n:1,e:'🤔',t:'What would you do? (this week)'});
   return out}
 function todaysMissions(){ensureDayBase();if(!prog.day.plan){prog.day.plan=buildPlan();prog.day.claimed={};prog.day.chest=false;prog.day.csP=1}
   if(!prog.day.csP){prog.day.csP=1;csPlan().forEach(m=>{if(!prog.day.plan.some(x=>x.k===m.k))prog.day.plan.push(m)});prog.day.chest=false}
+  {const nn=latestNews();if(nn&&!(prog.newsRead||{})[nn.d]&&!prog.day.plan.some(x=>x.k==='news')&&!(prog.day.c.news>0)){prog.day.plan.push({k:'news',n:1,e:'📰',t:nn.d===today()?'Today\'s news':'Latest news'});prog.day.chest=false}} // today's card may be published after the plan was made
   if(!prog.day.plan.some(m=>m.k==='robofact')){prog.day.plan=prog.day.plan.filter(m=>m.k!=='robo').concat([{k:'robofact',n:1,e:'💡',t:'Robo fact of the day'},{k:'robomaze',n:1,e:'🧭',t:'Today\'s robot maze'}]);const cl={};prog.day.plan.forEach((m,i)=>{if((prog.day.c[m.k]||0)>=m.n)cl[i]=1});prog.day.claimed=cl;prog.day.chest=false}
   const dq=prog.day.plan.find(m=>m.k==='dquiz');if(dq&&dq.n!==DQ_SIZE()){dq.n=DQ_SIZE();dq.t='Today\'s Quiz ('+DQ_SIZE()+' questions)';const cl={};prog.day.plan.forEach((m,i)=>{if((prog.day.c[m.k]||0)>=m.n)cl[i]=1});prog.day.claimed=cl;prog.day.chest=false}
   return prog.day.plan}
@@ -2327,17 +2328,19 @@ const latestNews=()=>NEWS.filter(n=>n.d<=today()).sort((a,b)=>a.d<b.d?1:-1)[0];
 function csCount(){const ids=quizPool().filter(i=>CS_CATS.includes(OLY[i].c));return{all:ids.length,done:ids.filter(i=>(prog.qok||{})[i]).length}}
 function openCS(){stopAll();show('csView');const N=latestNews(),c=csCount(),A=WHO==='aaranya',wk=weekKey(),E=(prog.eth||{})[wk];
   let h='<div class="card"><h2>🏛️ Civil Services Foundation</h2><p>The building blocks of how India works: our Constitution, money and the economy, the environment, our art and culture, and what is happening in the news.</p>'+
-  (N?'<button class="big g1" id="csNews" style="width:100%">'+N.e+' News of the week'+((prog.newsRead||{})[N.d]?' ✅':'')+'<small>'+esc(N.t)+'</small></button>':'')+
+  (N?'<button class="big g1" id="csNews" style="width:100%">'+N.e+' '+(N.d===today()?'Today\'s news':'Latest news')+((prog.newsRead||{})[N.d]?' ✅':'')+'<small>'+esc(N.t)+'</small></button>':'')+
+  (()=>{const past=NEWS.filter(n=>n.d<=today()&&(!N||n.d!==N.d)&&n.d>=lastDays(7)[0]).sort((a,b)=>a.d<b.d?1:-1);return past.length?'<h3>📰 Earlier this week</h3>'+past.map(n=>'<div class="mission" data-nw="'+n.d+'" style="cursor:pointer"><span class="ic">'+((prog.newsRead||{})[n.d]?'✅':n.e)+'</span><div class="tx">'+esc(n.t)+'<br><small style="opacity:.6">'+shortDay(n.d)+'</small></div></div>').join(''):''})()+
   (A?'':'<button class="big g2" id="csEth" style="width:100%">🤔 What would you do?'+(E?' ✅':'')+'<small>'+(E?'You shared your thinking this week':'A new situation to think about this week')+'</small></button>')+
   '<h3>Practise a topic</h3><div class="row" style="flex-wrap:wrap">'+CS_CATS.filter(x=>x!=='Current Affairs').map(x=>'<button class="btn alt" data-csq="'+x+'">'+QICON[x]+' '+x+'</button>').join('')+'</div>'+
   '<p class="tip">'+c.done+' of '+c.all+' Civil Services questions mastered ✅</p><button class="btn alt" data-back="brain" style="width:100%">⬅ Back</button></div>';
   $('csBody').innerHTML=h;
-  if($('csNews'))$('csNews').onclick=openNews;if($('csEth'))$('csEth').onclick=openEthics;
+  if($('csNews'))$('csNews').onclick=()=>openNews();if($('csEth'))$('csEth').onclick=openEthics;
+  document.querySelectorAll('[data-nw]').forEach(b=>b.onclick=()=>openNews(b.dataset.nw));
   document.querySelectorAll('[data-csq]').forEach(b=>b.onclick=()=>{QM.cat=b.dataset.csq;openQuizSetup()});
 }
-function openNews(){stopAll();show('csView');const N=latestNews();if(!N){openCS();return}
+function openNews(d){stopAll();show('csView');const N=d?NEWS.find(n=>n.d===d):latestNews();if(!N){openCS();return}
   const qs=OLY.map((q,i)=>i).filter(i=>OLY[i].w===N.d&&quizPool().includes(i));
-  let h='<div class="card"><h2>'+N.e+' News of the week</h2><h3>'+esc(N.t)+'</h3>'+N.b.split('\n\n').map(x=>'<p style="line-height:1.55">'+esc(x)+'</p>').join('')+
+  let h='<div class="card"><h2>'+N.e+' '+(N.d===today()?'Today\'s news':'News · '+shortDay(N.d))+'</h2><h3>'+esc(N.t)+'</h3>'+N.b.split('\n\n').map(x=>'<p style="line-height:1.55">'+esc(x)+'</p>').join('')+
   (N.think?'<p class="tip">💭 '+esc(N.think)+'</p>':'')+'<p style="font-size:.75rem;opacity:.6">Source: '+esc(N.src)+'</p>'+
   (TTS.on?'<button class="btn alt" id="nwSay" style="width:100%;margin-bottom:6px">🔊 Read it to me</button>':'')+
   '<button class="btn" id="nwGo" style="width:100%">'+(qs.length?'✅ I\'ve read it — ask me '+qs.length+' questions':'✅ I\'ve read it')+'</button>'+
@@ -2345,7 +2348,7 @@ function openNews(){stopAll();show('csView');const N=latestNews();if(!N){openCS(
   $('csBody').innerHTML=h;
   if($('nwSay'))$('nwSay').onclick=()=>ttsSay(meaningItems(N.t+'. '+N.b),'news');
   $('nwBack').onclick=openCS;
-  $('nwGo').onclick=()=>{try{ttsStop()}catch(e){}const first=!(prog.newsRead||{})[N.d];(prog.newsRead=prog.newsRead||{})[N.d]=1;save();if(first){addXP(10,'News of the week');bump('news')}
+  $('nwGo').onclick=()=>{try{ttsStop()}catch(e){}const first=!(prog.newsRead||{})[N.d];(prog.newsRead=prog.newsRead||{})[N.d]=1;save();if(first){addXP(10,'News read');if(N.d===(latestNews()||{}).d)bump('news')}
     if(!qs.length){openCS();return}
     runQuiz({kind:'quiz',title:'📰 News quiz',qs:qs.map(i=>{const q=OLY[i];const o=shuffle([0,1,2,3]);return{id:i,cat:q.c,text:q.q,opts:o.map(k=>q.o[k]),ans:o.indexOf(q.a),explain:q.e}})})};
 }
@@ -3114,7 +3117,8 @@ function heatmap(s){
 
 function csHTML(s,name){
   const N=latestNews(),ks=Object.keys(s.eth||{}).sort().reverse();let h='<h3>🏛️ Civil Services Foundation</h3>';
-  if(N)h+='<p style="font-size:.88rem">📰 News of the week ("'+esc(N.t)+'"): '+((s.newsRead||{})[N.d]?'<b style="color:#1d9a5b">read ✅</b>':'<span style="color:#b07400">not read yet</span>')+'</p>';
+  if(N){const wkN=NEWS.filter(n=>n.d<=today()&&n.d>=lastDays(7)[0]),rd=wkN.filter(n=>(s.newsRead||{})[n.d]).length;
+    h+='<p style="font-size:.88rem">📰 Daily news: read <b>'+rd+' of '+wkN.length+'</b> in the last 7 days · today ("'+esc(N.t)+'"): '+((s.newsRead||{})[N.d]?'<b style="color:#1d9a5b">read ✅</b>':'<span style="color:#b07400">not yet</span>')+'</p>'}
   if(ks.length){const k=ks[0],E=s.eth[k],X=ETHICS[E.i]||{t:'',s:''};h+='<div style="background:#f6f3ff;border-radius:12px;padding:10px;font-size:.88rem;line-height:1.5"><b>🤔 '+esc(X.t)+'</b> <span style="opacity:.6">(week of '+shortDay(k)+')</span><br><i>'+esc(X.s)+'</i><br><br>'+name+' wrote: “'+esc(E.a)+'”<br><span style="opacity:.7">💬 Talk about it together: '+esc((X.q||[]).join(' '))+'</span></div>'}
   else if(name==='Avanya')h+='<p style="opacity:.7;font-size:.85rem">No "What would you do?" answer yet this week.</p>';
   return h}

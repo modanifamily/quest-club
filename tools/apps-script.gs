@@ -184,9 +184,9 @@ function kidSection_(kid, rec) {
   }
 
   // Civil Services Foundation: news of the week + "What would you do?" (Avanya)
-  const newsRead = Object.keys(p.newsRead || {}).filter(d => wk.includes(d)).length > 0;
+  const newsDays = Object.keys(p.newsRead || {}).filter(d => wk.includes(d)).length;
   const ethK = Object.keys(p.eth || {}).filter(k => wk.includes(k) || k === wk[0])[0];
-  h += '<h3 style="margin:14px 0 6px;color:#2d2a4a">🏛️ Civil Services Foundation</h3><p style="margin:0 0 6px">📰 News of the week: ' + (newsRead ? '<b style="color:#1d9a5b">read ✅</b>' : '<span style="color:#d64545">not read</span>') + '</p>';
+  h += '<h3 style="margin:14px 0 6px;color:#2d2a4a">🏛️ Civil Services Foundation</h3><p style="margin:0 0 6px">📰 Daily news cards read this week: <b style="color:' + (newsDays >= 5 ? '#1d9a5b' : newsDays >= 3 ? '#b07400' : '#d64545') + '">' + newsDays + ' of 7</b></p>';
   if (ethK) { const E = p.eth[ethK];
     h += '<div style="background:#f6f3ff;border-radius:10px;padding:10px;font-size:13px;line-height:1.5"><b>🤔 What would you do? — ' + esc_(E.t || '') + '</b><br><i>' + esc_(E.s || '') + '</i><br><br>' + kid.name + ' wrote: “' + esc_(E.a || '') + '”' + (E.q ? '<br><span style="color:#666">💬 Dinner-table questions: ' + esc_(E.q) + '</span>' : '') + '</div>'; }
   else if (kid.id === 'avanya') h += '<p style="margin:0;color:#b07400">No "What would you do?" answer this week.</p>';
